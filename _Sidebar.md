@@ -1,4 +1,4 @@
-Situar aquí enlace a la página principal
+* [Página principal](https://github.com/lpmachado2020/LTAW-Practicas/wiki)
 
 ## Documentación
 
