@@ -1,24 +1,32 @@
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/ab2cff879ddce7bef19a326d5c9eb64755432794/P0/Documentacion%20Pagina%20Principal/Portada.png)
-# Página principal: Prácticas curso 2023-2024
-## Índice
-* Índice de contenido: Enlaces a las diferentes secciones de la página principal
-* Breve CV sobre ti (no pongas datos personales), pero sí puedes poner enlaces a tus redes sociales u otras páginas personales
-* Descripción técnica del equipo que estás usando para la realización de las prácticas: Hardware, S.O, periféricos...
-* Panel lateral índice, desde el que se irán poniendo los enlaces a las documentaciones de las prácticas
-* Enlaces: Recopilación de enlaces externos que consideres imporatntes, relacionados con la información contenida en esta página principal
-* Licencia
+# Página principal
+Bienvenid@s a la wiki de mis prácticas de la asignatura **Laboratorio de Tecnologías Audiovisuales en la Web** del curso 2023-2024!!
 
-## CV: Curriculum Vitae
+## Índice
+* [Curriculum Vitae](#Curriculum-Vitae)
+* [Descripción técnica del equipo usado para la realización de las prácticas](#Descripción-técnica-del-equipo-que-estás-usando-para-la-realización-de-las-prácticas)
+* [Enlaces](#Enlaces)
+* [Licencia](#Licencia)
+
+## Curriculum Vitae
 * Laura Machado
 * Edad: 24 años
 * Idiomas: Español (Nivel Nativo), Inglés (Nivel B2), Alemán (Nivel A1)
 * Carnet de conducir
-* Estudiante de Grado en Ingeniería en Sistemas Audiovisuales y Multimedia, en Universidad Rey Juan Carlos
-* Habilidades:
-* Programación en Lenguaje Ensamblador (Risc-5), Pascal, Python, HTML, CSS, JavaScript, Matlab...
+* Estudiante de **Grado en Ingeniería en Sistemas Audiovisuales y Multimedia** en la Universidad Rey Juan Carlos
+* Habilidades de programación en: _Lenguaje Ensamblador (Risc-5)_, _Pascal_, _Python_, _HTML_, _CSS_, _JavaScript_, _Matlab_...
+* Redes sociales: [LinkedIn](https://www.linkedin.com/in/laura-machado-sánchez-4373a2254/)
 
-* Breve CV sobre ti (no pongas datos personales), pero sí puedes poner enlaces a tus redes sociales u otras páginas personales
-* Descripción técnica del equipo que estás usando para la realización de las prácticas: Hardware, S.O, periféricos...
-* Panel lateral índice, desde el que se irán poniendo los enlaces a las documentaciones de las prácticas
-* Enlaces: Recopilación de enlaces externos que consideres imporatntes, relacionados con la información contenida en esta página principal
-* Licencia: Para indicar las condiciones de uso del material incluido en la documentación. (Ej. yo en mis documentaciones utilizo la licencia libre CC-By-SA)
+## Descripción técnica del equipo que estás usando para la realización de las prácticas
+| Equipos               | Sistema Operativo |
+|-----------------------|-------------------|
+| MacBook Pro           | Sonoma 14.3       |
+| Equipo de laboratorio | Linux - Ubuntu    |  
+
+## Enlaces
+[Ingeniería en Sistemas Audiovisuales y Multimedia - URJC](https://www.urjc.es/universidad/calidad/637-ingenieria-en-sistemas-audiovisuales-y-multimedia)  
+[Laboratorios Docentes de la EIF](https://labs.eif.urjc.es)  
+[Universidad Rey Juan Carlos de Madrid](https://www.urjc.es)  
+
+## Licencia
+![](https://github.com/lpmachado2020/LTAW-Practicas/blob/5747b52bb6456f387243f0a6e3022f67c9cde5af/P0/Documentacion%20Pagina%20Principal/CC_BY-SA_icon.png)  
