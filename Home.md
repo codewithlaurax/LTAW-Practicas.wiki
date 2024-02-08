@@ -4,7 +4,7 @@ Bienvenid@s a la wiki de mis prácticas de la asignatura **Laboratorio de Tecnol
 
 ## Índice
 * [Curriculum Vitae](#Curriculum-Vitae)
-* [Descripción técnica del equipo usado para la realización de las prácticas](#Descripción-técnica-del-equipo-que-estás-usando-para-la-realización-de-las-prácticas)
+* [Descripción técnica del equipo usado para la realización de las prácticas](#Descripción-técnica-del-equipo-usando-para-la-realización-de-las-prácticas)
 * [Enlaces](#Enlaces)
 * [Licencia](#Licencia)
 
