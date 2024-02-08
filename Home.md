@@ -17,7 +17,7 @@ Bienvenid@s a la wiki de mis prácticas de la asignatura **Laboratorio de Tecnol
 * Habilidades de programación en: _Lenguaje Ensamblador (Risc-5)_, _Pascal_, _Python_, _HTML_, _CSS_, _JavaScript_, _Matlab_...
 * Redes sociales: [LinkedIn](https://www.linkedin.com/in/laura-machado-sánchez-4373a2254/)
 
-## Descripción técnica del equipo que estás usando para la realización de las prácticas
+## Descripción técnica del equipo usando para la realización de las prácticas
 | Equipos               | Sistema Operativo |
 |-----------------------|-------------------|
 | MacBook Pro           | Sonoma 14.3       |
