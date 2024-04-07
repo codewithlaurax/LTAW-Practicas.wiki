@@ -36,9 +36,31 @@ Una mejora que se propone es la siguiente:
 
 ## Manual de usuario
 
+1. Se necesita tener **instalado** **_node.js_**. Puedes descargarlo desde [la web de nodejs](https://nodejs.org/).  
+Yo he utilizado la última versión estable: **20.11.0**. Para poder acceder a la versión puedes utilizar el siguiente comando: 
+```
+node -v
+```
+2. Para acceder a los ficheros que componen mi tienda tienes que descargar la **[carpeta P1](https://github.com/lpmachado2020/LTAW-Practicas/tree/main/P1)** o **clonar** mi **[repositorio](https://github.com/lpmachado2020/LTAW-Practicas)**.
 
+Una vez descargado todo:
+
+3. **Abre un terminal** desde la **carpeta P1**, se puede desde _VSCode_ situando el cursor sobre en el archivo y clicando el botón derecho.
+4. Ejecute la siguiente línea para activar el servidor de la tienda:
+```
+node tienda.js
+```
+5. Para acceder a ella, abre el navegador y escribe lo siguiente: https://localhost:9090/
+
+Con estos cinco pasos deberías poder ver lo siguiente: 
+
+# añadir imagen de la página principal
+
+¡Bienvenido a **Croqueteando**! 😋
 
 ## Documentación técnica
+
+# terminar web y terminar esta parte
 
 ### Mejoras realizadas
 
