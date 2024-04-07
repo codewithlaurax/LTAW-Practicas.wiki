@@ -50,13 +50,16 @@ Una vez descargado todo:
 ```
 node tienda.js
 ```
-5. Para acceder a ella, abre el navegador y escribe lo siguiente: https://localhost:9090/
+5. Para acceder a ella, abre el navegador y escribe lo siguiente: https://localhost:9090/ o http://127.0.0.1:9090/  
+Esto significa: "_Conéctate al puerto 9090 de tu propia máquina_".
 
 Con estos cinco pasos deberías poder ver lo siguiente: 
 
 # añadir imagen de la página principal
 
 ¡Bienvenido a **Croqueteando**! 😋
+
+6. Y cuando quieras apagar el servidor presiona ```Ctrl + C```.
 
 ## Documentación técnica
 
