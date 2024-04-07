@@ -1,4 +1,4 @@
-![](https://github.com/lpmachado2020/LTAW-Practicas/blob/f62efaff104a4facc104cd0c899300ec07d136b7/P0/L2/Portada.png)
+![](P0/wiki/Portada.png)
 # Página principal
 Bienvenid@s a la wiki de mis prácticas de la asignatura **Laboratorio de Tecnologías Audiovisuales en la Web** del curso 2023-2024!!
 
@@ -29,4 +29,4 @@ Bienvenid@s a la wiki de mis prácticas de la asignatura **Laboratorio de Tecnol
 [Universidad Rey Juan Carlos de Madrid](https://www.urjc.es)  
 
 ## Licencia
-![](https://github.com/lpmachado2020/LTAW-Practicas/blob/f62efaff104a4facc104cd0c899300ec07d136b7/P0/L2/CC_BY-SA_icon.png)
+![](P0/wiki/CC_BY-SA_icon.png)
