@@ -247,7 +247,7 @@ function listarArchivosHTML(res) {
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/3f84a27246ceb380f6eabe7eef7b40ea7df5aa13/P1/wiki/CC_BY-SA_icon.png)
 
 ## Enlaces
-[Markdowm - Wikipedia](https://es.wikipedia.org/wiki/Markdown)  
-[Ingeniería en Sistemas Audiovisuales y Multimedia - URJC](https://www.urjc.es/universidad/calidad/637-ingenieria-en-sistemas-audiovisuales-y-multimedia)  
-[Laboratorios Docentes de la EIF](https://labs.eif.urjc.es)  
-[Universidad Rey Juan Carlos de Madrid](https://www.urjc.es)
+* [Markdowm - Wikipedia](https://es.wikipedia.org/wiki/Markdown)  
+* [Ingeniería en Sistemas Audiovisuales y Multimedia - URJC](https://www.urjc.es/universidad/calidad/637-ingenieria-en-sistemas-audiovisuales-y-multimedia)  
+* [Laboratorios Docentes de la EIF](https://labs.eif.urjc.es)  
+* [Universidad Rey Juan Carlos de Madrid](https://www.urjc.es)
