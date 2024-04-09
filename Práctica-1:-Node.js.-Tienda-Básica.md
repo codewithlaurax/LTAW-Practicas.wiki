@@ -239,7 +239,9 @@ function listarArchivosHTML(res) {
 * La página específica de cada producto cuenta con otro botón para _añadir al carrito_ para su uso en un futuro (aún no tiene la función implementada)
 
 ## Autora
-[Laura Machado](https://github.com/lpmachado2020/LTAW-Practicas)
+[Laura Machado](https://github.com/lpmachado2020/LTAW-Practicas) 
+ 
+![URJC](https://github.com/lpmachado2020/LTAW-Practicas/blob/000a46a4adae686da48c35578da2215ad00fa245/P1/wiki/images.png)
 
 ## Licencia
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/3f84a27246ceb380f6eabe7eef7b40ea7df5aa13/P1/wiki/CC_BY-SA_icon.png)
