@@ -178,7 +178,7 @@ Server activado!. Escuchando en puerto: 9090
 
 ### Mejoras realizadas
 
-### Back-end
+#### Back-end
 
 * Desde servidor se encuentra la opción de poder servir archivos _javascript_ aunque en esta primera parte de la práctica no se utilicen. Además de contar con una carpeta donde se podrá guardar en un futuro archivo _javascript_.
 
@@ -226,7 +226,7 @@ function listarArchivosHTML(res) {
 
 ![/ls](https://github.com/lpmachado2020/LTAW-Practicas/blob/23e1543ac878e046ff0c4da05a1025e036136b7d/P1/wiki/ls.png)
 
-### Front-end
+#### Front-end
 
 * Creación de logo propio
 * Creación de la barra de navegación con botones de regreso a la página principal _Inicio_, _Productos_, _Contacto_ y _Carrito_. De momento el único funcional es el de _Inicio_.
