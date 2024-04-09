@@ -12,6 +12,7 @@
 * [Autora](#Autora)
 * [Licencia](#Licencia)
 * [Enlaces](#Enlaces)
+
 ## Especificaciones
 
 Crear una **aplicación web** que sea una **tienda _on-line_**. Deberás crear tanto el **servidor web** (_back-end_) como la presentación al usuario (_front-end_). Debes hacer una **documentación técnica** y un **manual de usuario**, ambos en **markdown en la wiki** de la **práctica P1**. La documentación no tiene que ser muy extensa, pero debe permitir que otro ingeniero entieda la parte técnica del proyecto para poder modificarlo, así como su puesta en marcha y la realización de pruebas.
