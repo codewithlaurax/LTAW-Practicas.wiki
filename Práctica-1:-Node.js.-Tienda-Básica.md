@@ -1,6 +1,6 @@
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/abb8bd30157cec0b06caf5d3107f7226c118ee7f/P1/wiki/Pr%C3%A1ctica%201.png)
 
-# Práctica 1
+# Práctica 1: Node.js. Tienda Básica
 
 ## Índice
 * [Especificaciones](#Especificaciones)
