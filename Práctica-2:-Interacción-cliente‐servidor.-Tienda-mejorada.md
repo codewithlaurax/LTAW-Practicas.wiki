@@ -77,7 +77,7 @@ Estas son algunas propuestas de mejoras:
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/23e1543ac878e046ff0c4da05a1025e036136b7d/P2/wiki/CC_BY-SA_icon.png)
 
 ## Enlaces
-[https://es.wikipedia.org/wiki/JSON](JSON - Wikipedia)
-[Ingeniería en Sistemas Audiovisuales y Multimedia - URJC](https://www.urjc.es/universidad/calidad/637-ingenieria-en-sistemas-audiovisuales-y-multimedia)  
-[Laboratorios Docentes de la EIF](https://labs.eif.urjc.es)  
-[Universidad Rey Juan Carlos de Madrid](https://www.urjc.es)
+* [JSON - Wikipedia](https://es.wikipedia.org/wiki/JSON)
+* [Ingeniería en Sistemas Audiovisuales y Multimedia - URJC](https://www.urjc.es/universidad/calidad/637-ingenieria-en-sistemas-audiovisuales-y-multimedia)  
+* [Laboratorios Docentes de la EIF](https://labs.eif.urjc.es)  
+* [Universidad Rey Juan Carlos de Madrid](https://www.urjc.es)
