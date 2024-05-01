@@ -71,11 +71,11 @@ Yo he utilizado la última versión estable de _node.js_: **20.11.0**. Para pode
 ```
 node -v
 ```
-2. Para acceder a los ficheros que componen mi tienda tienes que **descargar** la [carpeta P1](https://github.com/lpmachado2020/LTAW-Practicas/tree/main/P1) o **clonar** mi [repositorio](https://github.com/lpmachado2020/LTAW-Practicas).
+2. Para acceder a los ficheros que componen mi tienda tienes que **descargar** la [carpeta P2](https://github.com/lpmachado2020/LTAW-Practicas/tree/0ab1c518b8511b1dc48db4b53ada354f44644ef9/P2) o **clonar** mi [repositorio](https://github.com/lpmachado2020/LTAW-Practicas).
 
 Una vez descargado todo:
 
-3. **Abre un terminal** desde la **carpeta P1**, se puede desde _VSCode_ situando el cursor sobre el archivo y clicando el botón derecho.
+3. **Abre un terminal** desde la **carpeta P2**, se puede desde _VSCode_ situando el cursor sobre el archivo y clicando el botón derecho.
 4. Para **activar el servidor** de la tienda ejecute el siguiente comando:
 ```
 node tienda.js
