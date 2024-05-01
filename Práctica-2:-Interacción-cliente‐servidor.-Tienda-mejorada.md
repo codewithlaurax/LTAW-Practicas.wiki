@@ -66,6 +66,29 @@ Estas son algunas propuestas de mejoras:
 
 ## Manual de usuario
 
+1. Se necesita tener **instalado _node.js_** y **_Visual Studio Code_**. Puedes descargar _node.js_ desde la [web](https://nodejs.org/) y desde [aquí](https://code.visualstudio.com/download) _VSCode_.
+Yo he utilizado la última versión estable de _node.js_: **20.11.0**. Para poder acceder a la versión puedes utilizar el siguiente comando desde un terminal a través de _VSCode_:
+```
+node -v
+```
+2. Para acceder a los ficheros que componen mi tienda tienes que **descargar** la [carpeta P1](https://github.com/lpmachado2020/LTAW-Practicas/tree/main/P1) o **clonar** mi [repositorio](https://github.com/lpmachado2020/LTAW-Practicas).
+
+Una vez descargado todo:
+
+3. **Abre un terminal** desde la **carpeta P1**, se puede desde _VSCode_ situando el cursor sobre el archivo y clicando el botón derecho.
+4. Para **activar el servidor** de la tienda ejecute el siguiente comando:
+```
+node tienda.js
+```
+5. Para acceder a la tienda, abre el navegador y escribe lo siguiente: https://localhost:9090/ o http://127.0.0.1:9090/
+Esto significa: "_Conéctate al puerto 9090 de tu propia máquina_".
+
+Con estos cinco pasos deberías poder ver lo siguiente:
+
+# imagen de la nueva página main
+
+¡Bienvenido a **Croqueteando**! 😋 (pero mejorada 😉)
+
 ## Documentación técnica
 
 ## Autora
