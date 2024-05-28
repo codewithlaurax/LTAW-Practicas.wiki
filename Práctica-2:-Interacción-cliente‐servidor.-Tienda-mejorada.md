@@ -75,7 +75,7 @@ node -v
 
 Una vez descargado todo:
 
-3. **Abre un terminal** desde la **carpeta P2**, se puede desde _VSCode_ situando el cursor sobre el archivo y clicando el botón derecho.
+3. **Abre un terminal** desde la **carpeta P2**, se puede desde _VSCode_ situando el cursor sobre el archivo y clicando el botón derecho. Aparecerá la opción _Open in Integrated Terminal_.
 4. Para **activar el servidor** de la tienda ejecute el siguiente comando:
 ```
 node tienda.js
