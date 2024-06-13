@@ -20,11 +20,11 @@ Crear una **aplicación web** que sea una **tienda _on-line_**. Deberás crear t
 
 Si has incluido **mejoras** con respecto a la práctica básica, **indícalo explícitamente** en la documentación (Sólo se evaluará como mejora lo que hayas indicado).
 
-### Servidor web
+### Especificaciones del Servidor web
 
 El servidor web se debe implementar utilizando **nodejs**. Se deben utilizar explícitamente los módulos **http** y **fs**, además de todos aquellos que te resulten de interés (pero ninguno de alto nivel como Express). El servidor debe estar en la **carpeta P1** con el nombre **_tienda.js_**. Las imágenes, css, javascript y resto de ficheros se pueden organizar como se quieran (Tú decides en qué carpetas deben estar). El servidor debe escuchar en el **puerto 9090**. El servidor debe ser capaz de servir correctamente archivos **html**, **css**, **javascript** e **imágenes**. En caso de solicitarse algún **recurso no disponible**, debe generar una **página html de error**.
 
-### Front-end
+### Especificaciones del Front-end
 
 La tienda estará hecha con **páginas estáticas**, en HTML y css (y javascript como mejora). Deberá haber al menos una **página principal** donde se muestren al menos 3 productos diferentes, cada uno con su **imagen** y un **enlace** a una página propia. Desde la página de cada artículo se debe poder volver a la principal.
 
@@ -67,7 +67,7 @@ Con estos cinco pasos deberías poder ver lo siguiente:
 
 He creado una **tienda de croquetas** llamada **Croqueteando**. Está compuesta por una **barra de navegación** que consta de cuatro botones: **Inicio, Productos, Contacto y Carrito** (el único funcional es el de Inicio); y por **seis productos**, cada uno de ellos con su _nombre, unidades, precio y botón para "Añadir al carrito"_ (aún sin función). Para acceder a cada producto basta con clicar en la imagen y te llevará a su página estática. En ella aparece más información de cada producto, y de nuevo, las unidades, el precio y el botón de _"Añadir al carrito"_ (sin función). También cuenta con una **página de error** que se sirve si se solicita un recurso no disponible.
 
-### Servidor web
+### Servidor web 
 
 * Empleo explícitamente los módulos **http**, **fs** y **path**:
 ```javascript
