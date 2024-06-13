@@ -93,19 +93,177 @@ Esto significa: "_Conéctate al puerto 9090 de tu propia máquina_".
 
 Con estos cinco pasos deberías poder ver lo siguiente:
 
-![](https://github.com/lpmachado2020/LTAW-Practicas/blob/8f2e3741664901f1099b5a2376949bcc8332691a/P2/wiki/Pagina%20principal.png)
+# IMAGEN PÁGINA PRINCIPAL
 
 ¡Bienvenido a **Croqueteando**! 😋 (pero mejorada 😉)
 
 ## Documentación técnica
 
-Esta versión de la tienda **Croqueteando**, parte de la versión de la [práctica 1](https://github.com/lpmachado2020/LTAW-Practicas/wiki/Pr%C3%A1ctica-1.-Node.js:-Tienda-B%C3%A1sica). Se han introducido 
+Esta **versión mejorada** de la tienda **Croqueteando**, parte de la versión de la [práctica 1](https://github.com/lpmachado2020/LTAW-Practicas/wiki/Pr%C3%A1ctica-1.-Node.js:-Tienda-B%C3%A1sica). 
+
+Te permite navegar por la **página principal** y **acceder a los productos**, pero si se quiere añadir al carrito algún producto, o acceder al propio carrito, te pedirá que **inicies sesión**. Sino estás **registrado**, la barra del navegador cuenta con un botón para registrarse. 
+
+Otra opción de navegación es utilizar la **caja de búsqueda** para encontrar un producto. Al hacer clic en el resultado correspondiente, se **redirige directamente** a la **página específica del producto**.
+
+Esta nueva versión cuenta con una **base de datos**. En ella tiene almacenados la **información de cada producto**; los siguientes usuarios: **root**, **laura** y **nuevo** previamente registrados; el **carrito de la compra** de cada cliente; y los **pedidos realizados**.
 
 ### Base de datos en fichero JSON
 
+La base de datos se encuentra en el fichero **_tienda.json_**.
+
+* Contiene tres **usuarios** previamente registrados. Con su **nombre de usuario**, **nombre real**, **correo electrónico**, **contraseña** y una lista para guardar el **carrito de la compra**.
+```json
+  "usuarios": [
+    {
+      "usuario": "root",
+      "nombre": "root",
+      "email": "root@email.com",
+      "contraseña": "clave",
+      "carrito": []
+    },
+    {
+      "usuario": "laura",
+      "nombre": "laura",
+      "email": "laura@email.com",
+      "contraseña": "clave",
+      "carrito": []
+    },
+    {
+      "usuario": "nuevo",
+      "nombre": "nuevo",
+      "correo": "nuevo@email.com",
+      "contraseña": "clave",
+      "carrito": [
+      "Croquetas de Espinacas con Piñones",
+      "Croquetas de Jamón",
+      "Croquetas de Boletus",
+      "Croquetas de Bacalao",
+      "Croquetas de Espinacas con Piñones"
+    ]
+    }
+  ]
+```
+
+* Contiene la **información de los productos** seis productos. Tienen un **identificador** para facilitar su uso en el servidor, la **imagen** del producto, el **nombre del producto**, la **descripción del producto**, las **unidades** de croquetas de cada producto, la **cantidad de stock** y su **precio**.
+```json
+  "productos": [
+    {
+      "id": 1,
+      "foto": "foto1.jpg",
+      "nombre": "Croquetas de Jamón",
+      "descripcion": "Cada bocado es una explosión de sabor, con trozos jugosos de jamón ibérico envueltos en una cremosa bechamel. ¡Las clásicas, no te las puedes perder!",
+      "unidades": "6 Unidades",
+      "stock": 7,
+      "precio": 9
+    },
+    {
+      "id": 2,
+      "foto": "foto2.jpg",
+      "nombre": "Croquetas de Bacalao",
+      "descripcion": "Si quieres algo diferente, estas son tus croquetas! El sabor único y la textura crujiente por fuera y suave por dentro te conquistarán al primer bocado. Acompañadas con una salsa de ali-oli casera.",
+      "unidades": "5 Unidades",
+      "stock": 6,
+      "precio": 8
+    },
+    {
+      "id": 3,
+      "foto": "foto3.jpg",
+      "nombre": "Croquetas de Cocido",
+      "descripcion": "Nuestra especialidad, un pequeño bocado lleno de sabor. Inspiradas en el clásico plato clásico de cocido, estas croquetas están rellenas de ternura y nostalgia. Cada mordisco es un viaje sensorial que te transporta a la mesa de la abuela. ¡No podrás parar!",
+      "unidades": "6 Unidades",
+      "stock": 10,
+      "precio": 9
+    },
+    {
+      "id": 4,
+      "foto": "foto4.jpg",
+      "nombre": "Croquetas de Pollo Asado",
+      "descripcion": "Eleva tu paladar con nuestras exquisitas croquetas de pollo asado. Cada una está repleta de los sabores intensos y jugosos del pollo asado, envueltos en una suave y cremosa masa. Una verdadera explosión de sabor que te hará volver por más una y otra vez.",
+      "unidades": "6 Unidades",
+      "stock": 9,
+      "precio": 9
+    },
+    {
+      "id": 5,
+      "foto": "foto5.jpg",
+      "nombre": "Croquetas de Boletus",
+      "descripcion": "Descubre la sofisticación en cada bocado con nuestras croquetas de boletus. El intenso sabor a setas se combina armoniosamente con una cremosa textura, creando una experiencia culinaria digna de los paladares más exigentes. Una opción gourmet que deleitará tus sentidos.",
+      "unidades": "5 Unidades",
+      "stock": 10,
+      "precio": 8
+    },
+    {
+      "id": 6,
+      "foto": "foto6.jpg",
+      "nombre": "Croquetas de Espinacas con Piñones",
+      "descripcion": "Déjate seducir por la frescura de nuestras croquetas de espinacas con piñones. Cada croqueta está repleta de espinacas frescas y piñones crujientes, envueltas en una delicada masa cremosa. ¡No te defraudarán!",
+      "unidades": "6 Unidades",
+      "stock": 0,
+      "precio": 8
+    }
+  ]
+```
+
+* Contiene los datos de los **pedidos realiazos**. Cada pedido tiene almacenado el **nombre de usuario** del cliente, la **dirección de envío**, el **número de la tarjeta** y la **lista** con los **nombres** de los productos comprados.
+```json
+  "pedidos": [
+    {
+      "usuario": "laura",
+      "direccion": "calle de prueba",
+      "tarjeta": "1234567891011121",
+      "lista_productos": [
+        "Croquetas de Jamón",
+        "Croquetas de Espinacas con Piñones"
+      ]
+    },
+    {
+      "usuario": "root",
+      "direccion": "calle la que sea",
+      "tarjeta": "1234567891011121",
+      "lista_productos": [
+        "Croquetas de Jamón",
+        "Croquetas de Espinacas con Piñones",
+        "Croquetas de Pollo Asado",
+        "Croquetas de Jamón"
+      ]
+    },
+    {
+      "usuario": "root",
+      "direccion": "calle la que sea",
+      "tarjeta": "1234567891011121",
+      "lista_productos": [
+        "Croquetas de Bacalao"
+      ]
+    },
+    {
+      "usuario": "laura",
+      "direccion": "calle la que sea",
+      "tarjeta": "1234567891011121",
+      "lista_productos": [
+        "Croquetas de Bacalao"
+      ]
+    }
+  ]
+```
+
 ### Front-end
 
+La tienda tiene una **página principal** que muestra seis productos. La **barra de navegación** ahora incluye **cuatro botones** con funcionalidades específicas: **Inicio**, **Carrito**, **Log In** y **Sign Up**.
+
+# IMAGEN PÁGINA PRINCIPAL DE NUEVO
+
+Además, la página de **inicio de sesión** está presente en las **páginas individuales de cada producto** y en la **página principal**. Ya que estas son las únicas páginas accesibles sin necesidad de iniciar sesión.
+
+# IMAGEN PRODUCTO
+
+Por último, la página de **procesamiento del pedido** está accesible desde la **barra de navegación** de la **página del carrito**.
+
+# IMAGEN PROCESAMIENTO DEL PEDIDO
+
 ### Usuarios
+
+
+
 
 ### Login
 
