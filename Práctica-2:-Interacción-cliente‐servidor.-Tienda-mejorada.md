@@ -93,7 +93,7 @@ Esto significa: "_Conéctate al puerto 9090 de tu propia máquina_".
 
 Con estos cinco pasos deberías poder ver lo siguiente:
 
-# IMAGEN PÁGINA PRINCIPAL
+![](https://github.com/lpmachado2020/LTAW-Practicas/blob/fff1a4076423e2d28979904722a4de2ac409c1f7/P2/wiki/P%C3%A1gina%20principal.png)
 
 ¡Bienvenido a **Croqueteando**! 😋 (pero mejorada 😉)
 
@@ -144,7 +144,7 @@ La base de datos se encuentra en el fichero **_tienda.json_**.
   ]
 ```
 
-* Contiene la **información de los productos** seis productos. Tienen un **identificador** para facilitar su uso en el servidor, la **imagen** del producto, el **nombre del producto**, la **descripción del producto**, las **unidades** de croquetas de cada producto, la **cantidad de stock** y su **precio**.
+* Contiene la **información de los seis productos**. Tienen un **identificador** para facilitar su uso en el servidor, la **imagen** del producto, el **nombre del producto**, la **descripción del producto**, las **unidades** de croquetas de cada producto, la **cantidad de stock** y su **precio**.
 ```json
   "productos": [
     {
@@ -248,32 +248,146 @@ La base de datos se encuentra en el fichero **_tienda.json_**.
 
 ### Front-end
 
-La tienda tiene una **página principal** que muestra seis productos. La **barra de navegación** ahora incluye **cuatro botones** con funcionalidades específicas: **Inicio**, **Carrito**, **Log In** y **Sign Up**.
+La tienda tiene una **página principal** que muestra todos los productos. La **barra de navegación** ahora incluye **cuatro botones** con funcionalidades específicas: **Inicio**, **Carrito**, **Log In** y **Sign Up**. También se ha añadido la **caja de búsqueda** que se detallará su funcionamiento más adelante.
 
-# IMAGEN PÁGINA PRINCIPAL DE NUEVO
+![](https://github.com/lpmachado2020/LTAW-Practicas/blob/fff1a4076423e2d28979904722a4de2ac409c1f7/P2/wiki/P%C3%A1gina%20principal.png)
 
 Además, la página de **inicio de sesión** está presente en las **páginas individuales de cada producto** y en la **página principal**. Ya que estas son las únicas páginas accesibles sin necesidad de iniciar sesión.
 
-# IMAGEN PRODUCTO
+![](https://github.com/lpmachado2020/LTAW-Practicas/blob/fff1a4076423e2d28979904722a4de2ac409c1f7/P2/wiki/prducto.png)
 
-Por último, la página de **procesamiento del pedido** está accesible desde la **barra de navegación** de la **página del carrito**.
+Por último, la página de **procesamiento del pedido** está accesible desde la **barra de navegación** en la **página del carrito**. Esto permite revisar el carrito antes de finalizar la compra y poder modificarlo si hubiera algún problema de stock (como estamos acostumbrados en tiendas _online_ como _Amazon_).
 
-# IMAGEN PROCESAMIENTO DEL PEDIDO
+![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/finalizar%20compra.png)
 
 ### Usuarios
 
+En la tienda hay **tres usuarios** previamente registrados, como ya se ha comentado en previos apartados. Para acceder es necesario introducir el **nombre de usuario** y la **contraseña**.
 
+En la siguiente tabla encontrarás el **nombre de usuario** y su **contraseña** de los clientes ya registrados para poder iniciar sesión.
+| Nombre de usuario     | Contraseña        |
+|-----------------------|-------------------|
+| root                  | clave             |
+| laura                 | clave             |
+| nuevo                 | clave             |
 
+(Sí, todos los usuarios tienen la misma contraseña, tenía que facilitarme la vida haciendo las pruebas de funcionamiento 😆).
+
+Para **realizar una compra** es necesario iniciar sesión. Por lo que, si se accede al **carrito** sin haber iniciado sesión o se quiere **añadir un producto** al carrito te redirigirá a la página de **inicio de sesión**.
 
 ### Login
 
+El acceso al **Log In** está en la página principal y en las páginas de los productos. Si se accede al botón del **carrito** sin haber iniciado sesión te redirigirá a la página de **inicio de sesión**. Del mismo modo, si se quiere **añadir un producto** al carrito también te llevará a la página de **Log In**.
+
+Si no se ha **iniciado sesión** la barra del navegador tendrá estos cuatro botones: **Inicio**, **Carrito**, **Log In** y **Sign Up**. Pero si se inicia, se modifican la barra del navegador que será: **Inicio**, **Carrito**, **Nombre del Usuario** y **Log out**.
+
+# IMAGEN LOG IN
+
+Si se introduce una contraseña incorrecta, pero un usuario ya registrado, aparece un mensaje de aviso.
+
+![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/contrase%C3%B1a%20incorrecta.png)
+
+Si se intenta acceder con un nombre de usuario no registrado, te redirige a la página de registro y aparece un mensaje de aviso.
+
+![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/registro%20desde%20login.png)
+
+Si se quiere acceder al **registro** directamente, cuentan con un botón de registro **Sign Up**, en la **página principal**, en la de los **productos** y dentro de la página de **Log In**. En ella se tiene que introducir el **nombre de usuario**, el **nombre real**, un **correo electrónico** y una **contraseña**.
+
+![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/registro.png)
+
+Si se añade un usuario ya existente, aparecerá un aviso indicándolo.
+
+# IMAGEN SIGN UP NOMBRE DE USUARIO YA REGISTRADO
+
+Si se añade una dirección de correo electrónico ya existente, ocurre lo mismo que con el nombre, aparecerá un mensaje indicándolo.
+
+# IMAGEN SIGN UP email YA REGISTRADO
+
+Si el formato del correo no es válido también aparece un aviso.
+
+# IMAGEN SIGN UP email inválido YA REGISTRADO
+
+Y si falta algún campo del mismo modo, te lo indicará.
+
+# IMAGEN SIGN UP campos no completados YA REGISTRADO
+
 ### Carrito de la compra
+
+El **carrito de la compra** está **accesible** en **todas las páginas**, una vez se **inicia sesión**.
+
+Los productos aparecen en formato lista, indicando cuantos productos de cada tipo se han añadido al carrito. También cuenta con **dos botones** de **añadir** y **quitar** un producto.
+
+# IMAGEN DEL CARRITO CON PRODUCTOS
+
+Si el **carrito está vacío**, aparece un mensaje indicándolo y no te permitirá **finalizar la compra** si se accede a ese botón.
+
+# IMAGEN CARRITO VACÍO
+
+Si algún producto dentro del carrito está agotado, también lo indicará con un mensaje y no te permitirá concluir la compra.
+
+# IMAGEN CARRITO NO STOCK DE ALGÚN PRODUCTO
 
 ### Procesamiento de la compra
 
+El botón para **finalizar la compra** está dentro de la **página del carrito**. Este te llevará a un formulario donde se pide la **dirección de envío** y el **número de tarjeta** para realizar el pago. 
+
+# Imagen del formulario de finalizar compra
+
+Si alguno de los campos no está completo, aparecerá un mensaje avisando del error.
+
+# Imagen del formulario de finalizar compra campos no completados
+
+Si se introduce un carácter distinto a un número o no se introducen 16 dígitos, también lo indicará.
+
+# Imagen del formulario de finalizar compra campos número de tarjeta
+
+Una vez **comprobados** que los **datos son correctos** y todos los campos son correctos, se **envían** al **servidor** y se **almacenan** en la **base de datos** en el fichero _**tienda.json**_ te redirige a una página de confirmación del pedido.
+
+# Imagen de la página de pedido realizado con éxito
+
+Cuando se hace finaliza la compra, **resta** el número de **stock del producto**.
+
 ### Búsqueda con autocompletado
 
+En la página principal y en la página de los productos aparece la **caja de búsqueda**. Al escribir 3 o más caracteres, aparece un **menú desplegable** con las opciones. Si se pincha en una de las opciones te redirigirá a la página del producto seleccionado.
+
+# IMAGEN MUESTRA DE BÚSQUEDA DE UN PRODUCTO
+
 ### Mejoras realizadas
+
+* Se han añadido dos nuevos campos al objeto de usuarios:
+  * _contraseña_: Almacena la contraseña del usuario.
+  * _carrito_: Es una lista que almacena los productos que el usuario ha agregado a su carrito de compras. 
+* Se ha añadido nuevos campos al objeto de productos:
+  * _id_: Identificador único del producto.
+  * _foto_: URL o nombre del archivo de la imagen del producto.
+  * _unidades_: Cantidad de unidades del producto por paquete.
+  * _precio_: Precio del producto.
+* Se ha añadido en el **Log In** una contraseña, que puede verse si se pulsa el ojo que aparece a la derecha del campo de la contraseña.
+  * Se comprueba tiene que autenticar la identidad para iniciar sesión, si la contraseña no es válida, aparece un aviso.
+  * Si se introduce un nombre de usuario desconocido redirige a la página de registro.
+* Se ha añadido un botón de **Sign Up**, que creará un objeto nuevo con sus campos y se guarda en la base de datos en usuarios.
+  * Este botón está añadido en las páginas Log In, página principal y página de los productos (cuando no se ha iniciado sesión).
+  * Se permite la visualización de la contraseña igual que en el Log In.
+  * Se comprueba que el nombre de usuario y dirección de correo sean únicas y no se repite en la base de datos, sino aparecerá un aviso.
+  * Se comprueba que la se introduce un formato de correo electrónico válido, sino aparecerá un aviso.
+  * Se comprueba que se completan todos los campos, sino aparecerá un aviso.
+* Se ha añadido un botón de **Log Out** en la barra de navegación, cuando se inicia sesión. Borra las cookies de user y de carrito del navegador.
+* Se ha añadido dentro del carrito las siguiente mejoras:
+  * Si está vacío el carrito de la compra no te permite que finalices la compra.
+  * Si hay un producto sin stock te indica el producto que no tiene stock y no permite finalizar la compra.
+  * Un botón que añade un producto a la cookie _carrito_ y actualiza el carrito del usuario en la base de datos.
+  * Un botón que quita un producto a la cookie _carrito_ y actualiza el carrito del usuario en la base de datos.
+* Se ha añadido en la página que finaliza la compra las siguientes mejoras:
+  * Si no se completa la dirección aparece un aviso.
+  * Si la tarjeta de crédito no es un número aparece un aviso.
+  * Si la tarjeta de crédito no es de 16 dígitos también aparece un aviso.
+* Se ha añadido en la página de confirmación de la compra las siguientes mejoras:
+  * Aparecen los detalles pedido que son:
+    * El nombre del usuario
+    * La dirección de envío
+    * Un listado de los productos comprados
+* Se ha añadido funcionalidad al nombre de usuario, cuando se inicia sesión. Es un botón que te lleva a una página que se llama **Mi Perfil**. En ella aparecen los pedidos guardados en la base de datos que haya realizado el usuario.
 
 ## Autora
 [Laura Machado](https://github.com/lpmachado2020/LTAW-Practicas)  
