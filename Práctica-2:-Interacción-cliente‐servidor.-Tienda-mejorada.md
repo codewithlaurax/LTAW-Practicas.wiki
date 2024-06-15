@@ -105,7 +105,7 @@ Te permite navegar por la **página principal** y **acceder a los productos**, p
 
 Otra opción de navegación es utilizar la **caja de búsqueda** para encontrar un producto. Al hacer clic en el resultado correspondiente, se **redirige directamente** a la **página específica del producto**.
 
-Esta nueva versión cuenta con una **base de datos**. En ella tiene almacenados la **información de cada producto**; los siguientes usuarios: **root**, **laura** y **nuevo** previamente registrados; el **carrito de la compra** de cada cliente; y los **pedidos realizados**.
+Esta nueva versión cuenta con una **base de datos**. En ella tiene almacenados la **información de cada producto**, los **usuarios** previamente registrados y los **pedidos realizados**.
 
 ### Base de datos en fichero JSON
 
@@ -204,7 +204,7 @@ La base de datos se encuentra en el fichero **_tienda.json_**.
   ]
 ```
 
-* Contiene los datos de los **pedidos realiazos**. Cada pedido tiene almacenado el **nombre de usuario** del cliente, la **dirección de envío**, el **número de la tarjeta** y la **lista** con los **nombres** de los productos comprados.
+* Contiene los datos de los **pedidos realizados**. Cada pedido tiene almacenado el **nombre de usuario** del cliente, la **dirección de envío**, el **número de la tarjeta** y la **lista** con los **nombres** de los productos comprados.
 ```json
   "pedidos": [
     {
@@ -262,7 +262,7 @@ Por último, la página de **procesamiento del pedido** está accesible desde la
 
 ### Usuarios
 
-En la tienda hay **tres usuarios** previamente registrados, como ya se ha comentado en previos apartados. Para acceder es necesario introducir el **nombre de usuario** y la **contraseña**.
+En la tienda hay **tres usuarios** previamente registrados. Para acceder es necesario introducir el **nombre de usuario** y la **contraseña**.
 
 En la siguiente tabla encontrarás el **nombre de usuario** y su **contraseña** de los clientes ya registrados para poder iniciar sesión.
 | Nombre de usuario     | Contraseña        |
@@ -279,9 +279,9 @@ Para **realizar una compra** es necesario iniciar sesión. Por lo que, si se acc
 
 El acceso al **Log In** está en la página principal y en las páginas de los productos. Si se accede al botón del **carrito** sin haber iniciado sesión te redirigirá a la página de **inicio de sesión**. Del mismo modo, si se quiere **añadir un producto** al carrito también te llevará a la página de **Log In**.
 
-Si no se ha **iniciado sesión** la barra del navegador tendrá estos cuatro botones: **Inicio**, **Carrito**, **Log In** y **Sign Up**. Pero si se inicia, se modifican la barra del navegador que será: **Inicio**, **Carrito**, **Nombre del Usuario** y **Log out**.
+Si no se ha **iniciado sesión** la barra del navegador tendrá estos cuatro botones: **Inicio**, **Carrito**, **Log In** y **Sign Up**. Pero si se inicia, se modifican los botones de la barra del navegador: **Inicio**, **Carrito**, **Nombre del Usuario** y **Log out**.
 
-# IMAGEN LOG IN
+![](https://github.com/lpmachado2020/LTAW-Practicas/blob/eb7259944c8423bdfefe6fab8ebcf061e9f0d53d/P2/wiki/login.png)
 
 Si se introduce una contraseña incorrecta, pero un usuario ya registrado, aparece un mensaje de aviso.
 
@@ -297,19 +297,19 @@ Si se quiere acceder al **registro** directamente, cuentan con un botón de regi
 
 Si se añade un usuario ya existente, aparecerá un aviso indicándolo.
 
-# IMAGEN SIGN UP NOMBRE DE USUARIO YA REGISTRADO
+![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/usuario%20existente.png)
 
 Si se añade una dirección de correo electrónico ya existente, ocurre lo mismo que con el nombre, aparecerá un mensaje indicándolo.
 
-# IMAGEN SIGN UP email YA REGISTRADO
+![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/correo%20existente.png)
 
 Si el formato del correo no es válido también aparece un aviso.
 
-# IMAGEN SIGN UP email inválido YA REGISTRADO
+![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/correo%20no%20v%C3%A1lido.png)
 
 Y si falta algún campo del mismo modo, te lo indicará.
 
-# IMAGEN SIGN UP campos no completados YA REGISTRADO
+![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/registro%20faltan%20campos%20por%20rellenar.png)
 
 ### Carrito de la compra
 
@@ -317,33 +317,33 @@ El **carrito de la compra** está **accesible** en **todas las páginas**, una v
 
 Los productos aparecen en formato lista, indicando cuantos productos de cada tipo se han añadido al carrito. También cuenta con **dos botones** de **añadir** y **quitar** un producto.
 
-# IMAGEN DEL CARRITO CON PRODUCTOS
+![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/carrito%20lleno%20-%20producto%20fuera%20de%20stock.png)
 
 Si el **carrito está vacío**, aparece un mensaje indicándolo y no te permitirá **finalizar la compra** si se accede a ese botón.
 
-# IMAGEN CARRITO VACÍO
+![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/carrito%20vacio.png)
 
 Si algún producto dentro del carrito está agotado, también lo indicará con un mensaje y no te permitirá concluir la compra.
 
-# IMAGEN CARRITO NO STOCK DE ALGÚN PRODUCTO
+![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/carrito%20mensaje%20fuera%20de%20stock.png)
 
 ### Procesamiento de la compra
 
 El botón para **finalizar la compra** está dentro de la **página del carrito**. Este te llevará a un formulario donde se pide la **dirección de envío** y el **número de tarjeta** para realizar el pago. 
 
-# Imagen del formulario de finalizar compra
+![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/finalizar%20compra.png)
 
-Si alguno de los campos no está completo, aparecerá un mensaje avisando del error.
+Si no se introduce la dirección de envío, aparecerá un mensaje avisando del error.
 
-# Imagen del formulario de finalizar compra campos no completados
+![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/error%20direccion.png)
 
 Si se introduce un carácter distinto a un número o no se introducen 16 dígitos, también lo indicará.
 
-# Imagen del formulario de finalizar compra campos número de tarjeta
+![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/error%20tarjeta.png)
 
 Una vez **comprobados** que los **datos son correctos** y todos los campos son correctos, se **envían** al **servidor** y se **almacenan** en la **base de datos** en el fichero _**tienda.json**_ te redirige a una página de confirmación del pedido.
 
-# Imagen de la página de pedido realizado con éxito
+![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/compra%20exitosa.png)
 
 Cuando se hace finaliza la compra, **resta** el número de **stock del producto**.
 
@@ -351,7 +351,11 @@ Cuando se hace finaliza la compra, **resta** el número de **stock del producto*
 
 En la página principal y en la página de los productos aparece la **caja de búsqueda**. Al escribir 3 o más caracteres, aparece un **menú desplegable** con las opciones. Si se pincha en una de las opciones te redirigirá a la página del producto seleccionado.
 
-# IMAGEN MUESTRA DE BÚSQUEDA DE UN PRODUCTO
+Si se introducen dos caracteres no aparece el menú desplegable:
+![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/dos%20caracteres%20busqueda.png)
+
+Cuando se introducen tres o más caracteres:
+![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/tres%20caracteres%20busqueda.png)
 
 ### Mejoras realizadas
 
