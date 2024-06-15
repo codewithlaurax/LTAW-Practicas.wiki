@@ -256,7 +256,7 @@ Además, la página de **inicio de sesión** está presente en las **páginas in
 
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/fff1a4076423e2d28979904722a4de2ac409c1f7/P2/wiki/prducto.png)
 
-Por último, la página de **procesamiento del pedido** está accesible desde la **barra de navegación** en la **página del carrito**. Esto permite revisar el carrito antes de finalizar la compra y poder modificarlo si hubiera algún problema de stock (como estamos acostumbrados en tiendas _online_ como _Amazon_).
+Por último, la página de **procesamiento del pedido** está accesible desde la **barra de navegación** en la **página del carrito**. Esto permite revisar el carrito antes de finalizar la compra y poder modificarlo si hubiera algún problema de stock.
 
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/finalizar%20compra.png)
 
@@ -273,18 +273,20 @@ En la siguiente tabla encontrarás el **nombre de usuario** y su **contraseña**
 
 (Sí, todos los usuarios tienen la misma contraseña, tenía que facilitarme la vida haciendo las pruebas de funcionamiento 😆).
 
-Para **realizar una compra** es necesario iniciar sesión. Por lo que, si se accede al **carrito** sin haber iniciado sesión o se quiere **añadir un producto** al carrito te redirigirá a la página de **inicio de sesión**.
+Para **realizar una compra** es necesario iniciar sesión.
 
 ### Login
 
 El acceso al **Log In** está en la página principal y en las páginas de los productos. Si se accede al botón del **carrito** sin haber iniciado sesión te redirigirá a la página de **inicio de sesión**. Del mismo modo, si se quiere **añadir un producto** al carrito también te llevará a la página de **Log In**.
-
-Si no se ha **iniciado sesión** la barra del navegador tendrá estos cuatro botones: **Inicio**, **Carrito**, **Log In** y **Sign Up**. Pero si se inicia, se modifican los botones de la barra del navegador: **Inicio**, **Carrito**, **Nombre del Usuario** y **Log out**.
-
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/eb7259944c8423bdfefe6fab8ebcf061e9f0d53d/P2/wiki/login.png)
 
-Si se introduce una contraseña incorrecta, pero un usuario ya registrado, aparece un mensaje de aviso.
+Si no se ha **iniciado sesión** la barra del navegador tendrá estos cuatro botones: **Inicio**, **Carrito**, **Log In** y **Sign Up**.
+![](https://github.com/lpmachado2020/LTAW-Practicas/blob/eb7259944c8423bdfefe6fab8ebcf061e9f0d53d/P2/wiki/P%C3%A1gina%20principal.png)
 
+Pero si se inicia, se modifican los botones de la barra del navegador: **Inicio**, **Carrito**, **Nombre del Usuario** y **Log out**.
+![](https://github.com/lpmachado2020/LTAW-Practicas/blob/4a5a04f74e5c34d6edf3238e2dfe768c5fa4a973/P2/wiki/pagina%20principal%20log%20in.png)
+
+Si se introduce una contraseña incorrecta, pero un usuario ya registrado, aparece un mensaje de aviso.
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/contrase%C3%B1a%20incorrecta.png)
 
 Si se intenta acceder con un nombre de usuario no registrado, te redirige a la página de registro y aparece un mensaje de aviso.
