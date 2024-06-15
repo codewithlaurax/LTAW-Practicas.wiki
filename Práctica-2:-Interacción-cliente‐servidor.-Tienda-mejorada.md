@@ -278,22 +278,26 @@ Para **realizar una compra** es necesario iniciar sesión.
 ### Login
 
 El acceso al **Log In** está en la página principal y en las páginas de los productos. Si se accede al botón del **carrito** sin haber iniciado sesión te redirigirá a la página de **inicio de sesión**. Del mismo modo, si se quiere **añadir un producto** al carrito también te llevará a la página de **Log In**.
+
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/eb7259944c8423bdfefe6fab8ebcf061e9f0d53d/P2/wiki/login.png)
 
 Si no se ha **iniciado sesión** la barra del navegador tendrá estos cuatro botones: **Inicio**, **Carrito**, **Log In** y **Sign Up**.
+
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/eb7259944c8423bdfefe6fab8ebcf061e9f0d53d/P2/wiki/P%C3%A1gina%20principal.png)
 
 Pero si se inicia, se modifican los botones de la barra del navegador: **Inicio**, **Carrito**, **Nombre del Usuario** y **Log out**.
+
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/4a5a04f74e5c34d6edf3238e2dfe768c5fa4a973/P2/wiki/pagina%20principal%20log%20in.png)
 
 Si se introduce una contraseña incorrecta, pero un usuario ya registrado, aparece un mensaje de aviso.
+
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/contrase%C3%B1a%20incorrecta.png)
 
 Si se intenta acceder con un nombre de usuario no registrado, te redirige a la página de registro y aparece un mensaje de aviso.
 
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/registro%20desde%20login.png)
 
-Si se quiere acceder al **registro** directamente, cuentan con un botón de registro **Sign Up**, en la **página principal**, en la de los **productos** y dentro de la página de **Log In**. En ella se tiene que introducir el **nombre de usuario**, el **nombre real**, un **correo electrónico** y una **contraseña**.
+Si se quiere acceder al **registro** directamente, la **página principal**, la página de los **productos** y en la página de **Log In**, cuentan con un botón de registro **Sign Up**. En ella se tiene que introducir el **nombre de usuario**, el **nombre real**, un **correo electrónico** y una **contraseña**.
 
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/registro.png)
 
@@ -301,15 +305,15 @@ Si se añade un usuario ya existente, aparecerá un aviso indicándolo.
 
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/usuario%20existente.png)
 
-Si se añade una dirección de correo electrónico ya existente, ocurre lo mismo que con el nombre, aparecerá un mensaje indicándolo.
+Si se añade una dirección de correo electrónico ya existente, ocurre lo mismo que con el nombre de usuario, aparecerá un mensaje indicándolo.
 
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/correo%20existente.png)
 
-Si el formato del correo no es válido también aparece un aviso.
+Si el formato del correo no es válido también aparecerá un aviso.
 
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/correo%20no%20v%C3%A1lido.png)
 
-Y si falta algún campo del mismo modo, te lo indicará.
+Y si falta algún campo del mismo modo, también lo indicará.
 
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/registro%20faltan%20campos%20por%20rellenar.png)
 
@@ -321,9 +325,12 @@ Los productos aparecen en formato lista, indicando cuantos productos de cada tip
 
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/carrito%20lleno%20-%20producto%20fuera%20de%20stock.png)
 
-Si el **carrito está vacío**, aparece un mensaje indicándolo y no te permitirá **finalizar la compra** si se accede a ese botón.
+Si el **carrito está vacío**, aparece un mensaje indicándolo.
 
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/carrito%20vacio.png)
+
+No te permitirá **finalizar la compra** si no hay productos en el carrito.
+![](https://github.com/lpmachado2020/LTAW-Practicas/blob/4a5a04f74e5c34d6edf3238e2dfe768c5fa4a973/P2/wiki/carrito%20vacio%20-%20intento%20de%20compra.png)
 
 Si algún producto dentro del carrito está agotado, también lo indicará con un mensaje y no te permitirá concluir la compra.
 
@@ -343,52 +350,57 @@ Si se introduce un carácter distinto a un número o no se introducen 16 dígito
 
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/error%20tarjeta.png)
 
-Una vez **comprobados** que los **datos son correctos** y todos los campos son correctos, se **envían** al **servidor** y se **almacenan** en la **base de datos** en el fichero _**tienda.json**_ te redirige a una página de confirmación del pedido.
+Una vez **comprobados** que los **datos son correctos** y todos los campos están completos, se **envían** al **servidor**, se **almacenan** en la **base de datos** en el fichero _**tienda.json**_ y te redirige a una página de confirmación del pedido.
+
+En ella se recopila la información del pedido, exceptuando la tarjeta de crédito.
 
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/compra%20exitosa.png)
 
-Cuando se hace finaliza la compra, **resta** el número de **stock del producto**.
+Cuando se finaliza la compra, **resta** el número de **stock del producto**.
 
 ### Búsqueda con autocompletado
 
 En la página principal y en la página de los productos aparece la **caja de búsqueda**. Al escribir 3 o más caracteres, aparece un **menú desplegable** con las opciones. Si se pincha en una de las opciones te redirigirá a la página del producto seleccionado.
 
 Si se introducen dos caracteres no aparece el menú desplegable:
+
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/dos%20caracteres%20busqueda.png)
 
 Cuando se introducen tres o más caracteres:
+
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/tres%20caracteres%20busqueda.png)
 
 ### Mejoras realizadas
 
-* Se han añadido dos nuevos campos al objeto de usuarios:
+* Se han añadido **dos nuevos campos** al objeto de **usuarios**:
   * _contraseña_: Almacena la contraseña del usuario.
-  * _carrito_: Es una lista que almacena los productos que el usuario ha agregado a su carrito de compras. 
-* Se ha añadido nuevos campos al objeto de productos:
+  * _carrito_: Es una lista que almacena los productos que el usuario ha agregado la cookie _carrito_. 
+* Se han añadido **nuevos campos** al objeto de **productos**:
   * _id_: Identificador único del producto.
-  * _foto_: URL o nombre del archivo de la imagen del producto.
+  * _foto_: Nombre del archivo de la imagen del producto.
   * _unidades_: Cantidad de unidades del producto por paquete.
   * _precio_: Precio del producto.
 * Se ha añadido en el **Log In** una contraseña, que puede verse si se pulsa el ojo que aparece a la derecha del campo de la contraseña.
-  * Se comprueba tiene que autenticar la identidad para iniciar sesión, si la contraseña no es válida, aparece un aviso.
+  * Se tiene que autenticar la identidad para iniciar sesión, si la contraseña no es válida, aparece un aviso.
   * Si se introduce un nombre de usuario desconocido redirige a la página de registro.
-* Se ha añadido un botón de **Sign Up**, que creará un objeto nuevo con sus campos y se guarda en la base de datos en usuarios.
+* Se ha añadido un botón de **Sign Up**, que crea un objeto nuevo y se guarda en la base de datos en usuarios.
   * Este botón está añadido en las páginas Log In, página principal y página de los productos (cuando no se ha iniciado sesión).
   * Se permite la visualización de la contraseña igual que en el Log In.
   * Se comprueba que el nombre de usuario y dirección de correo sean únicas y no se repite en la base de datos, sino aparecerá un aviso.
-  * Se comprueba que la se introduce un formato de correo electrónico válido, sino aparecerá un aviso.
+  * Se comprueba que el formato de correo electrónico sea válido, sino aparecerá un aviso.
   * Se comprueba que se completan todos los campos, sino aparecerá un aviso.
 * Se ha añadido un botón de **Log Out** en la barra de navegación, cuando se inicia sesión. Borra las cookies de user y de carrito del navegador.
-* Se ha añadido dentro del carrito las siguiente mejoras:
+* Se ha añadido dentro del **carrito** las siguiente mejoras:
   * Si está vacío el carrito de la compra no te permite que finalices la compra.
-  * Si hay un producto sin stock te indica el producto que no tiene stock y no permite finalizar la compra.
+  * Si hay un producto sin stock te indica el producto que no tiene stock y no te permite finalizar la compra.
   * Un botón que añade un producto a la cookie _carrito_ y actualiza el carrito del usuario en la base de datos.
   * Un botón que quita un producto a la cookie _carrito_ y actualiza el carrito del usuario en la base de datos.
-* Se ha añadido en la página que finaliza la compra las siguientes mejoras:
+* Se ha añadido en la página que **finaliza la compra** las siguientes mejoras:
   * Si no se completa la dirección aparece un aviso.
   * Si la tarjeta de crédito no es un número aparece un aviso.
   * Si la tarjeta de crédito no es de 16 dígitos también aparece un aviso.
-* Se ha añadido en la página de confirmación de la compra las siguientes mejoras:
+  * Cuando se concluye una compra correctamente se resta el stock del producto en la base de datos.
+* Se ha añadido en la página de **confirmación de la compra** las siguientes mejoras:
   * Aparecen los detalles pedido que son:
     * El nombre del usuario
     * La dirección de envío
