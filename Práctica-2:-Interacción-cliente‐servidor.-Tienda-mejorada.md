@@ -1126,7 +1126,7 @@ search_box.oninput = () => {
 
 Así se ve el perfil del usuario **laura**:
 
-![](https://github.com/lpmachado2020/LTAW-Practicas/blob/9cf49a37997f5c7c6d7155c395acb9baf2360f20/P2/wiki/mi%20perfil.png)
+![](https://github.com/lpmachado2020/LTAW-Practicas/blob/d594d387cf2183f4a3999ed29612a730f0f451bc/P2/wiki/mi%20perfil.png)
 
 (Inventarme calles tampoco es lo mío 😆).
 
