@@ -6,6 +6,7 @@
 * [Especificaciones](#Especificaciones)
 * [Manual de usuario](#Manual-de-usuario)
 * [Documentación técnica](#Documentación-técnica)
+  * [Back-end](#Back-end)
   * [Base de datos en fichero JSON](#Base-de-datos-en-fichero-JSON)
   * [Front-end](#Front-end)
   * [Usuarios](#Usuarios)
@@ -106,6 +107,401 @@ Te permite navegar por la **página principal** y **acceder a los productos**, p
 Otra opción de navegación es utilizar la **caja de búsqueda** para encontrar un producto. Al hacer clic en el resultado correspondiente, se **redirige directamente** a la **página específica del producto**.
 
 Esta nueva versión cuenta con una **base de datos**. En ella tiene almacenados la **información de cada producto**, los **usuarios** previamente registrados y los **pedidos realizados**.
+
+### Back-end
+
+El **servidor web** se encuentra en _**tienda.js**_. Se han mantenido las funciones de la anterior versión _servirArchivo_ y _listarArchivosHTML_. En esta nueva versión he creado nuevas funciones:
+
+* La función ```replaceTexto``` lee un archivo de forma síncrona y reemplaza un texto específico (**textoReemplazo**) con un nuevo texto (**textoHTMLExtra**) en el contenido del archivo. Esta función se utiliza, por ejemplo, para reemplazar los botones de la barra de navegación según el estado de inicio de sesión:
+
+```javascript
+//-- Función para reemplazar texto en cualquier caso
+function replaceTexto(res, rutaArchivo, contentType, textoReemplazo, textoHTMLExtra) {
+    try {
+        let contenido = fs.readFileSync(rutaArchivo, 'utf8');
+
+        //-- Reemplazar texto con el textoHTMLExtra
+        const nuevoContenido = contenido.replace(textoReemplazo, textoHTMLExtra);
+        
+        //-- Servir la página con el texto reemplazado
+        res.writeHead(200, { 'Content-Type': contentType });
+        res.end(nuevoContenido, 'utf-8');
+    } catch (err) {
+        console.error(`Error al leer el archivo ${rutaArchivo}:`, err);
+        res.writeHead(500);
+        res.end();
+    }
+}
+```
+
+* La función ```getCookies``` analiza las cookies de la solicitud y devuelve el nombre del usuario y el carrito si existen.
+
+```javascript
+//-- Función que añaliza las cookies y devuelve el nombre del usuario y el carrito si existen
+function getCookies(req) {
+    //-- Leer la Cookie recibida
+    const cookie = req.headers.cookie;
+  
+    //-- Inicializar las variables para el usuario y el carrito
+    //-- Si no existe carrito o user se devuelve null
+    let user = null;
+    let carrito = null;
+
+    //-- Hay cookie
+    if (cookie) {
+        //-- Obtener un array con todos los pares nombre-valor
+        let pares = cookie.split(";");
+        
+        //-- Recorrer todos los pares nombre-valor
+        pares.forEach(element => {
+            //-- Obtener los nombres y valores por separado
+            let [nombre, valor] = element.split('=');
+  
+            //-- Leer el usuario
+            //-- Solo si el nombre es 'user'
+            if (nombre.trim() === 'user') {
+                user = decodeURIComponent(valor.trim());
+            }
+
+            //-- Leer el carrito
+            //-- Solo si el nombre es 'carrito'
+            if (nombre.trim() === 'carrito') {
+                carrito = decodeURIComponent(valor.trim());
+            }
+        });
+    }
+    //-- Devolver un objeto con el usuario y el carrito
+    return { user, carrito };
+}
+```
+
+* La función ```servirProducto``` sirve la página del producto con los datos del producto seleccionado. Obtiene las _cookies_ para modificar la barra de navegación o no, verifica si el producto existe y lee el archivo _producto.html_. Reemplaza los comentarios con los datos del producto y luego sirve la página modificada.
+
+```javascript
+//-- Función para servir la página del producto con los datos del producto
+function servirProducto(req, res, idProducto) {
+    const producto = productos.find(p => p.id === idProducto);
+
+    //-- Obtener las cookies
+    const cookieData = getCookies(req);
+    const user = cookieData.user;
+
+    //-- Si no hay producto redirige a la página de error
+    if (!producto) {
+        servirArchivo(res, RUTA_ERROR, 'text/html');
+        return;
+    }
+
+    //-- Leemos el fichero producto.html
+    fs.readFile(RUTA_PRODUCTO, 'utf8', (err, contenido) => {
+        if (err) {
+            res.writeHead(500);
+            res.end();
+            return;
+        }
+
+        //-- Si se lee correctamente, se añaden los datos del producto seleccionado
+        let nuevoContenido = contenido
+            .replace(/<!-- NOMBRE_PRODUCTO -->/g, producto.nombre)
+            .replace(/<!-- DESCRIPCION_PRODUCTO -->/g, producto.descripcion)
+            .replace(/<!-- UNIDADES_PRODUCTO -->/g, producto.unidades)
+            .replace(/<!-- PRECIO_PRODUCTO -->/g, producto.precio)
+            .replace(/<!-- STOCK_PRODUCTO -->/g, producto.stock)
+            .replace(/FOTO_PRODUCTO/g, producto.foto)
+            .replace(/NOMBRE PRODUCTO/g, producto.nombre)
+            .replace(/'PRODUCTO'/g, `'${producto.nombre}'`);
+
+            //-- Reemplazar el marcador <!-- HTML_EXTRA --> si hay un usuario registrado
+        if (user) {
+            nuevoContenido = nuevoContenido.replace('<!-- HTML_EXTRA -->', `
+                <li class="nav-menu-item"><a href="perfil.html" class="nav-menu-link nav-link">${user}</a></li>
+                <li class="nav-menu-item"><a href="/logout" class="nav-menu-link nav-link">Log out</a></li>
+            `);
+        } else {
+            nuevoContenido = nuevoContenido.replace('<!-- HTML_EXTRA -->', `
+                <li class="nav-menu-item"><a href="login.html" class="nav-menu-link nav-link">Log In</a></li>
+                <li class="nav-menu-item"><a href="registro.html" class="nav-menu-link nav-link">Sign Up</a></li>`);
+        }
+
+        res.writeHead(200, { 'Content-Type': 'text/html' });
+        res.end(nuevoContenido, 'utf-8');
+    });
+}
+```
+
+* La función ```productosCarrito``` maneja la solicitud de añadir un producto al carrito. Si el usuario no está autenticado, redirige al login. Si el usuario está autenticado, actualiza el carrito tanto en la cookie como en el archivo tienda.json.
+
+```javascript
+//-- Función para manejar la solicitud de añadir al carrito
+function productosCarrito(req, res) {
+    const cookieData = getCookies(req);
+    const username = cookieData.user;
+    let carrito = cookieData.carrito || '';
+
+    //-- Si no está autenticado, redirigir al login
+    if (!username) {
+        res.writeHead(302, {'Location': '/login.html'});
+        res.end();
+        return;
+    }
+
+    const url = new URL(req.url, 'http://' + req.headers['host']);
+    const producto = url.searchParams.get('producto');
+
+    //-- Añadir el producto al carrito
+    carrito = carrito ? `${carrito}:${producto}` : producto;
+
+    //-- Establecer la cookie del carrito
+    res.setHeader('Set-Cookie', `carrito=${encodeURIComponent(carrito)}; Path=/; charset=utf-8; SameSite=None`);
+
+    //-- Encontrar el usuario y agregar el producto al carrito
+    let usuarioEncontrado = false;
+    usuarios.forEach(usuario => {
+        if (usuario.usuario === username) {
+            //-- Si no tiene el campo carrito lo crea
+            if (!usuario.carrito) {
+                usuario.carrito = [];
+            }
+            //-- Añade el producto al carrito
+            usuario.carrito.push(producto);
+            usuarioEncontrado = true;
+        }
+    });
+
+    //-- Si encuentra el usuario
+    if (usuarioEncontrado) {
+        //-- Guardar la lista actualizada de usuarios en el archivo tienda.json
+        fs.writeFile(RUTA_TIENDA_JSON, JSON.stringify(tienda, null, 2), 'utf-8',(err) => {
+            if (err) {
+                console.error('Error al escribir en el archivo tienda.json:', err);
+                res.writeHead(500);
+                res.end();
+            } else {
+                res.writeHead(302, {'Location': '/'});
+                res.end();
+            }
+        });
+    } else {
+        res.writeHead(400, {'Content-Type': 'text/plain'});
+        res.end('Usuario no encontrado');
+    }
+}
+```
+
+* La función ```mostrarCarrito``` obtiene y muestra el contenido del carrito del usuario. Si el usuario no está autenticado, redirige al login. Si el carrito está vacío, muestra un aviso. Genera el contenido del carrito con botones para añadir y eliminar productos.
+
+```javascript
+//-- Función para obtener y mostrar el carrito
+function mostrarCarrito(req, res, avisoError) {
+    const cookieData = getCookies(req);
+    const username = cookieData.user;
+    const carrito = cookieData.carrito ? cookieData.carrito.split(':') : [];
+
+    if (!username) {
+        res.writeHead(302, { 'Location': '/login.html' });
+        res.end();
+        return;
+    }
+
+    //-- Si el carrito está vacío, mostrar un aviso
+    if (carrito.length === 0) {
+        const avisoHTML = `<p class=carrito-aviso>El carrito está vacío.</p>`;
+        fs.readFile(RUTA_CARRITO, 'utf8', (err, data) => {
+            if (err) {
+                res.status(500).send('Error al leer el archivo HTML');
+                return;
+            }
+
+            //-- Reemplazar el marcador de posición con el aviso de carrito vacío
+            let updatedHTML = data.replace('<!-- HTML_EXTRA -->', `<li class="nav-menu-item"><a href="perfil.html" class="nav-menu-link nav-link">${username}</a></li>
+                        <li class="nav-menu-item"><a href="/logout" class="nav-menu-link nav-link">Log out</a></li>`);
+            updatedHTML = updatedHTML.replace('<!-- PRODUCTOS -->', avisoHTML);
+            
+            //-- Enviar la respuesta
+            res.writeHead(200, { 'Content-Type': 'text/html' });
+            res.end(updatedHTML);
+        });
+        return;
+    }
+
+    //-- Crear un array único de productos
+    const productosUnicos = [...new Set(carrito)];
+
+    //-- Generar el contenido del carrito
+    const carritoHTML = productosUnicos.map(producto => {
+        //-- Contar cuántas veces aparece cada producto en el carrito
+        const cantidad = carrito.filter(item => item === producto).length;
+
+        //-- Crear el HTML para cada producto con su cantidad y los botones de añadir y eliminar
+        return `
+            <li class="cart-item">
+                <span class="item-details">${cantidad} x ${producto}</span>
+                <div class="item-actions">
+                    <button class="cart-button add-button" onclick="modificarCarrito('${producto}', 'add')">+</button>
+                    <button class="cart-button remove-button" onclick="modificarCarrito('${producto}', 'remove')">-</button>
+                </div>
+            </li>`;
+    }).join(''); //-- Unir todos los elementos del array resultante en una sola cadena
+
+    //-- Leer la carrito.html
+    fs.readFile(RUTA_CARRITO, 'utf8', (err, data) => {
+        if (err) {
+            res.status(500).send('Error al leer el archivo HTML');
+            return;
+        }
+
+        textoHTMLExtra = `<li class="nav-menu-item"><a href="perfil.html" class="nav-menu-link nav-link">${username}</a></li>
+                        <li class="nav-menu-item"><a href="/logout" class="nav-menu-link nav-link">Log out</a></li>`;
+
+        //-- Reemplazar el marcador de posición con el HTML del carrito
+        let updatedHTML = data.replace('<!-- HTML_EXTRA -->', textoHTMLExtra);
+        updatedHTML = updatedHTML.replace('<!-- PRODUCTOS -->', carritoHTML);
+        updatedHTML = updatedHTML.replace('<!-- AVISO -->', avisoError);
+        
+        //-- Enviar la respuesta
+        res.writeHead(200, { 'Content-Type': 'text/html' });
+        res.end(updatedHTML);
+    });
+}
+```
+
+* La función ```verificarCarritoYStock``` verifica si el carrito está vacío y si hay suficiente stock para los productos en el carrito. Si el carrito está vacío o no hay suficiente stock, muestra el aviso correspondiente. Si todo está en orden, continúa con el proceso de compra.
+
+```javascript
+//-- Función para verificar si el carrito está vacío y si hay suficiente stock de los productos
+function verificarCarritoYStock(req, res, resultado, callback) {
+    const cookieData = getCookies(req);
+    const user = cookieData.user;
+    const carrito = cookieData.carrito ? cookieData.carrito.split(':') : [];
+
+    //-- Leer el contenido de carrito.html
+    fs.readFile(RUTA_CARRITO, 'utf8', (err, data) => {
+        if (err) {
+            res.writeHead(500);
+            res.end('Error interno del servidor');
+            resultado.error = true;
+            callback();
+            return;
+        }
+
+        //-- Reemplazar el marcador <!-- HTML_EXTRA --> si hay un usuario registrado
+        let nuevoContenido = data;
+        if (user) {
+            nuevoContenido = nuevoContenido.replace('<!-- HTML_EXTRA -->', `
+                <li class="nav-menu-item"><a href="perfil.html" class="nav-menu-link nav-link">${user}</a></li>
+                <li class="nav-menu-item"><a href="/logout" class="nav-menu-link nav-link">Log out</a></li>
+            `);
+        }
+
+        //-- Verificar si el carrito está vacío
+        if (carrito.length === 0) {
+            const avisoError = '<p class=carrito-aviso>El carrito está vacío, no puedes finalizar la compra.</p>';
+            nuevoContenido = nuevoContenido.replace('<!-- AVISO -->', avisoError);
+            res.writeHead(200, { 'Content-Type': 'text/html' });
+            res.end(nuevoContenido);
+            resultado.error = true;
+            callback();
+            return;
+        }
+
+        //-- Verificar si hay suficiente stock para cada producto en el carrito
+        for (let item of carrito) {
+            let producto = productos.find(p => p.nombre === item);
+            if (producto && producto.stock <= 0) {
+                //-- Mostrar aviso de falta de stock y los productos del carrito
+                mostrarCarrito(req, res, `<p class=carrito-aviso>El producto ${item} no tiene suficiente stock.</p>`);
+                resultado.error = true;
+                callback();
+                return;
+            }
+        }
+
+        resultado.error = false;
+        callback();
+    });
+}
+```
+
+* La función ```actualizarCarrito``` actualiza el contenido del carrito según la acción especificada (añadir o eliminar productos). Modifica la cookie del carrito y responde con un objeto JSON que indica el éxito de la operación.
+
+```javascript
+//-- Función para actualizar el carrito
+function actualizarCarrito(req, res) {
+    const cookieData = getCookies(req);
+    const username = cookieData.user;
+    let carrito = cookieData.carrito ? cookieData.carrito.split(':') : [];
+
+    if (!username) {
+        res.writeHead(302, { 'Location': '/login.html' });
+        res.end();
+        return;
+    }
+
+    const url = new URL(req.url, 'http://' + req.headers['host']);
+    const producto = url.searchParams.get('producto');
+    const accion = url.searchParams.get('accion');
+
+    if (accion === 'add') {
+        carrito.push(producto);
+    } else if (accion === 'remove') {
+        const index = carrito.indexOf(producto);
+        if (index > -1) {
+            carrito.splice(index, 1);
+        }
+    }
+
+    const nuevoCarrito = carrito.join(':');
+    res.setHeader('Set-Cookie', `carrito=${encodeURIComponent(nuevoCarrito)}; Path=/; charset=utf-8; SameSite=None`);
+
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ success: true }));
+}
+```
+
+* La función ```procesoPedido``` maneja la actualización del stock y la validación de disponibilidad. Verifica si hay suficiente stock para los productos en el carrito y, si lo hay, reduce el stock en el archivo tienda.json. Devuelve el resultado del proceso y una lista de productos sin stock para poder notificar al cliente qué producto no tiene stock.
+
+```javascript
+//-- Función que maneja la actualización del stock y la validación de stock
+function procesoPedido(carrito) {
+    let stockSuficiente = true;
+    let productosSinStock = [];
+
+    //-- Comprobar el stock de cada producto en el carrito
+    carrito.forEach(item => {
+        let producto = productos.find(p => p.nombre === item);
+        if (producto && producto.stock <= 0) {
+            stockSuficiente = false;
+            //-- Se utiliza para comunicar qué producto está agotado cuando se accede al carrito
+            productosSinStock.push(item); //-- Agregar el producto sin stock a la lista
+        }
+    });
+
+    //-- Si hay stock suficiente, reducir el stock de cada producto
+    if (stockSuficiente) {
+        carrito.forEach(item => {
+            let producto = productos.find(p => p.nombre === item);
+            if (producto) {
+                producto.stock -= 1;
+            }
+        });
+
+        //-- Guardar los cambios en el archivo tienda.json
+        fs.writeFile(RUTA_TIENDA_JSON, JSON.stringify(tienda, null, 2), 'utf-8', (err) => {
+            if (err) {
+                console.error('Error al actualizar el stock en tienda.json:', err);
+            }
+        });
+    }
+
+    //-- Retornar el resultado del proceso y la lista de productos sin stock
+    return {
+        success: stockSuficiente,
+        productosSinStock: productosSinStock
+    };
+}
+```
+
+En las siguientes secciones, se explicarán en detalle las partes más importantes de la gestión del servidor según las diferentes peticiones que recibe. Para ver el código completo puedes pinchar [aquí](https://github.com/lpmachado2020/LTAW-Practicas/blob/9cf49a37997f5c7c6d7155c395acb9baf2360f20/P2/tienda.js).
 
 ### Base de datos en fichero JSON
 
@@ -297,6 +693,52 @@ Si se intenta acceder con un nombre de usuario no registrado, te redirige a la p
 
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/registro%20desde%20login.png)
 
+En este fragmento del servidor web maneja la solicitud de ```/login```:
+```javascript
+    //-- Si la URL es /login, manejar la solicitud de log in
+    } else if (url.pathname == '/login') {
+
+        //-- Leer los parámetros de inicio de sesión
+        let username = url.searchParams.get('username');
+        let password = url.searchParams.get('password');
+
+        let usuarioEncontrado = false;
+        
+        //-- Recorremos los usuarios de la base de datos
+        usuarios.forEach(usuario => {
+            //-- Si el usuario y la contraseña coinciden
+            if (usuario.usuario === username && usuario.contraseña === password) {
+
+                //-- Obtener el carrito del usuario
+                let carritoUsuario = usuario.carrito ? usuario.carrito.join(':') : '';
+
+                //-- Añadir el campo 'user' y 'carrito' a la cookie de respuesta
+                res.setHeader('Set-Cookie', [`user=${encodeURIComponent(username)}; SameSite=None`, `carrito=${encodeURIComponent(carritoUsuario)}; Path=/; charset=utf-8; SameSite=None`]);
+                
+                //-- Agregar el nombre de usuario y el botón de log out al texto extra
+                textoHTMLExtra = `<li class="nav-menu-item"><a href="perfil.html" class="nav-menu-link nav-link">${username}</a></li>
+                                <li class="nav-menu-item"><a href="/logout" class="nav-menu-link nav-link">Log out</a></li>`;
+                
+                replaceTexto(res, RUTA_INDEX, 'text/html', '<!-- HTML_EXTRA -->', textoHTMLExtra);
+                usuarioEncontrado = true;
+            //-- Si el usuario coincide, pero no la contraseña
+            } else if (usuario.usuario === username && usuario.contraseña != password) {
+                //-- Añade un aviso indicando que la contraseña no es válida
+                textoHTMLExtra = `<p>¡Contraseña incorrecta! Introduzca una contraseña válida</p>`;
+
+                replaceTexto(res, RUTA_LOGIN, 'text/html', '<!-- AVISO -->', textoHTMLExtra);
+                usuarioEncontrado = true;
+            }
+        });
+
+        //-- Si el usuario no está en la base de datos
+        if (!usuarioEncontrado) {
+            //-- Añade un aviso y redirige a la página de registro
+            textoHTMLExtra = `<p>Usuario no encontrado. Por favor, regístrese.</p>`;
+            replaceTexto(res, RUTA_SIGNUP, 'text/html', '<!-- AVISO -->', textoHTMLExtra);
+        }
+```
+
 Si se quiere acceder al **registro** directamente, la **página principal**, la página de los **productos** y en la página de **Log In**, cuentan con un botón de registro **Sign Up**. En ella se tiene que introducir el **nombre de usuario**, el **nombre real**, un **correo electrónico** y una **contraseña**.
 
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/registro.png)
@@ -317,6 +759,89 @@ Y si falta algún campo del mismo modo, también lo indicará.
 
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/registro%20faltan%20campos%20por%20rellenar.png)
 
+En este fragmento del servidor web maneja la solicitud de ```/registrar ```:
+```javascript
+    //-- Si la URL es /registrar, manejar la solicitud de registro
+    } else if (url.pathname === '/registrar' && req.method === 'POST') {
+        let body = '';
+        
+        //-- Los datos vienen en el cuerpo
+        req.on('data', chunk => {
+            body += chunk.toString(); //-- Convertir el buffer a cadena
+        });
+        
+        req.on('end', () => {
+            //-- Parsear los datos del formulario
+            const formData = new URLSearchParams(body);
+            const username = formData.get('username');
+            const name = formData.get('name');
+            const email = formData.get('email');
+            const password = formData.get('password');
+
+            let mensajeError = '';
+
+            //-- Validar si todos los campos están completos
+            if (!username || !name || !email || !password) {
+                mensajeError += `<p>Faltan campos por rellenar. Por favor, complete todos los campos.</p>`;
+            }
+    
+            //-- Validar si el nombre de usuario ya existe
+            const usuarioExistente = usuarios.find(usuario => usuario.usuario === username);
+            if (usuarioExistente) {
+                mensajeError += `<p>Nombre de usuario existente. Introduzca un nombre de usuario diferente.</p>`;
+            }
+    
+            //-- Validar si el correo electrónico ya existe
+            const emailExistente = usuarios.find(usuario => usuario.email === email);
+            if (emailExistente) {
+                mensajeError += `<p>Correo electrónico existente. Introduzca una dirección diferente.</p>`;
+            }
+    
+            //-- Validar si el correo electrónico es válido
+            const emailValido = /\S+@\S+\.\S+/.test(email);
+            if (!emailValido) {
+                mensajeError += `<p>Correo electrónico no válido.</p>`;
+            }
+    
+            if (mensajeError) {
+                replaceTexto(res, RUTA_SIGNUP, 'text/html', '<!-- AVISO -->', mensajeError);
+                return;
+            }
+            
+            //-- Si se introducen valores válidos. Crear un nuevo objeto de usuario
+            const nuevoUsuario = {
+                usuario: username,
+                nombre: name,
+                correo: email,
+                contraseña: password,
+                carrito: []
+            };
+            
+            //-- Agregar el nuevo usuario a la base de datos de los usuarios
+            usuarios.push(nuevoUsuario);
+            
+            //-- Guardar la lista actualizada de usuarios en el archivo tienda.json
+            fs.writeFile(RUTA_TIENDA_JSON, JSON.stringify(tienda, null, 2), 'utf-8',(err) => {
+                if (err) {
+                    console.error('Error al escribir en el archivo tienda.json:', err);
+                    res.writeHead(500);
+                    res.end();
+                } else {
+                    //-- Redirigir al usuario a una página index.html
+                    //-- Añadir el campo 'user' a la cookie de respuesta
+                    res.setHeader('Set-Cookie', `user=${username}; charset=utf-8; SameSite=None`);
+
+                    //-- Agregar el nombre de usuario y el botón de log out al texto extra
+                    textoHTMLExtra = `<li class="nav-menu-item"><a href="perfil.html" class="nav-menu-link nav-link">${username}</a></li>
+                                    <li class="nav-menu-item"><a href="/logout" class="nav-menu-link nav-link">Log out</a></li>`;
+                    
+                    replaceTexto(res, RUTA_INDEX, 'text/html', '<!-- HTML_EXTRA -->', textoHTMLExtra);
+                    res.end();
+                }
+            });
+        });
+```
+
 ### Carrito de la compra
 
 El **carrito de la compra** está **accesible** en **todas las páginas**, una vez se **inicia sesión**.
@@ -330,6 +855,7 @@ Si el **carrito está vacío**, aparece un mensaje indicándolo.
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/carrito%20vacio.png)
 
 No te permitirá **finalizar la compra** si no hay productos en el carrito.
+
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/4a5a04f74e5c34d6edf3238e2dfe768c5fa4a973/P2/wiki/carrito%20vacio%20-%20intento%20de%20compra.png)
 
 Si algún producto dentro del carrito está agotado, también lo indicará con un mensaje y no te permitirá concluir la compra.
@@ -358,6 +884,121 @@ En ella se recopila la información del pedido, exceptuando la tarjeta de crédi
 
 Cuando se finaliza la compra, **resta** el número de **stock del producto**.
 
+En este fragmento del servidor web maneja la solicitud de ```/finalizar_compra```:
+```javascript
+    //-- Si la URL es /finalizar_compra, manejar la solicitud de finalizar la compra
+    } else if (url.pathname === '/finalizar_compra' && req.method === 'GET') {
+        //-- Validar la dirección y la tarjeta de crédito
+        let direccion = url.searchParams.get('direccion');
+        let tarjeta = url.searchParams.get('tarjeta');
+
+        //-- Eliminar los espacios del número de la tarjeta
+        tarjeta = tarjeta.replace(/\s+/g, '');
+
+        let mensajeError = '';
+
+        //-- Validar que la dirección no sea nula
+        if (!direccion) {
+            mensajeError += '<p>La dirección no puede estar vacía.</p>';
+        }
+
+        //-- Validar que la tarjeta tenga 16 dígitos y sea un número
+        if (!tarjeta || tarjeta.length !== 16 || isNaN(tarjeta)) {
+            mensajeError += '<p>El número de tarjeta debe ser de 16 dígitos numéricos.</p>';
+        }
+
+        //-- Si hay errores en la validación, mostrarlos y terminar la respuesta
+        if (mensajeError) {
+            replaceTexto(res, RUTA_COMPRA, 'text/html', '<!-- AVISO -->', mensajeError);
+            res.end();
+            return;
+        }
+
+        //-- Obtener las cookies
+        const cookieData = getCookies(req);
+        const user = cookieData.user;
+        const carrito = cookieData.carrito ? cookieData.carrito.split(':') : [];
+
+        //-- Verificar stock y procesar pedido
+        const resultado = procesoPedido(carrito);
+
+        if (resultado.success) {
+            //-- Crear un nuevo objeto de pedido
+            const nuevoPedido = {
+                usuario: user,
+                direccion: direccion,
+                tarjeta: tarjeta,
+                lista_productos: carrito
+            };
+
+            //-- Agregar el nuevo pedido a la base de datos de pedidos
+            tienda.pedidos.push(nuevoPedido);
+
+            //-- Guardar la lista actualizada de pedidos en el archivo tienda.json
+            fs.writeFile(RUTA_TIENDA_JSON, JSON.stringify(tienda, null, 2), 'utf-8', (err) => {
+                if (err) {
+                    console.error('Error al escribir en el archivo tienda.json:', err);
+                    res.writeHead(500);
+                    res.end();
+                } else {
+                    //-- Vaciar el carrito del usuario en la base de datos
+                    const usuarioIndex = tienda.usuarios.findIndex(u => u.nombre === user);
+                    if (usuarioIndex !== -1) {
+                        tienda.usuarios[usuarioIndex].carrito = [];
+                    }
+
+                    //-- Guardar la lista actualizada de usuarios en el archivo tienda.json
+                    fs.writeFile(RUTA_TIENDA_JSON, JSON.stringify(tienda, null, 2), 'utf-8', (err) => {
+                        if (err) {
+                            console.error('Error al escribir en el archivo tienda.json:', err);
+                            res.writeHead(500);
+                            res.end();
+                        } else {
+                            //-- Eliminar la cookie del carrito
+                            res.setHeader('Set-Cookie', `carrito=; Max-Age=0; charset=utf-8; SameSite=None; Path=/`);
+                            
+                            // Crear HTML del pedido realizado
+                            const pedidoHTML = `
+                                <ul class="compra-realizada-lista">
+                                    <li class="datos"><strong>Usuario:</strong> ${user}</li>
+                                    <li class="datos"><strong>Dirección de envío:</strong> ${direccion}</li>
+                                    <li class="datos"><strong>Productos:</strong>
+                                        <ul class="productos-lista">
+                                            ${carrito.map(producto => `<li class="producto-item">${producto}</li>`).join('')}
+                                        </ul>
+                                    </li>
+                                </ul>
+                            `;
+
+                            // Leer contenido de compra-exitosa.html
+                            fs.readFile(RUTA_COMPRA_EXITOSA, 'utf8', (err, data) => {
+                                if (err) {
+                                    console.error('Error al leer el archivo compra-exitosa.html:', err);
+                                    res.writeHead(500);
+                                    res.end();
+                                } else {
+                                    // Reemplazar el marcador <!-- COMPRA_REALIZADA --> con el HTML del pedido
+                                    let nuevoContenido = data.replace('<!-- COMPRA_REALIZADA -->', pedidoHTML);
+                                    nuevoContenido = nuevoContenido.replace('<!-- HTML_EXTRA -->', `<li class="nav-menu-item"><a href="perfil.html" class="nav-menu-link nav-link">${user}</a></li>
+                                <li class="nav-menu-item"><a href="/logout" class="nav-menu-link nav-link">Log out</a></li>`)
+
+                                    // Enviar la página HTML como respuesta
+                                    res.writeHead(200, { 'Content-Type': 'text/html' });
+                                    res.end(nuevoContenido);
+                                }
+                            });
+                        }
+                    });
+                }
+            });
+        } else {
+            //-- Mostrar los productos que no tienen stock suficiente
+            const mensajeError = `<p>Los siguientes productos no están disponibles: ${resultado.productosSinStock.join(', ')}</p>`;
+            replaceTexto(res, RUTA_COMPRA, 'text/html', '<!-- AVISO -->', mensajeError);
+            res.end();
+        }
+```
+
 ### Búsqueda con autocompletado
 
 En la página principal y en la página de los productos aparece la **caja de búsqueda**. Al escribir 3 o más caracteres, aparece un **menú desplegable** con las opciones. Si se pincha en una de las opciones te redirigirá a la página del producto seleccionado.
@@ -369,6 +1010,73 @@ Si se introducen dos caracteres no aparece el menú desplegable:
 Cuando se introducen tres o más caracteres:
 
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/09ee45cf61a93805f514514d8c2886a5868a3020/P2/wiki/tres%20caracteres%20busqueda.png)
+
+En este fragmento del servidor web maneja la solicitud de ```/buscar```. El servidor recibe el parámetro de búsqueda, verifica que tenga al menos 3 caracteres y luego filtra los productos que coinciden con el término de búsqueda. Si hay coincidencias, genera una página HTML con los resultados y la envía como respuesta:
+
+```javascript
+    //-- Petición de búsqueda de productos
+    } else if (url.pathname === '/buscar') {
+        // Lee los parámetros de búsqueda de la URL
+        let param1 = url.searchParams.get('param1');
+        param1 = param1.toUpperCase();
+
+        // Verifica si el parámetro tiene al menos 3 caracteres
+        if (param1.length >= 3) {
+            console.log("Param: " + param1);
+
+            // Filtra los productos basados en el parámetro de búsqueda
+            let result = productos.filter(prod => prod.nombre.toUpperCase().includes(param1));
+
+            // Construye una página HTML con los resultados de la búsqueda
+            let htmlResponse = '';
+            result.forEach(producto => {
+                htmlResponse += `<p><a href="/producto${producto.id}.html">${producto.nombre}</a></p>`;
+            });
+
+            // Envía la página HTML como respuesta
+            res.writeHead(200, { 'Content-Type': 'text/html' });
+            res.end(htmlResponse);
+        } else {
+            // Respuesta vacía si la longitud del parámetro es menor a 3 caracteres
+            res.writeHead(200, { 'Content-Type': 'text/html' });
+            res.end();
+        }
+```
+
+Este el fichero **busqueda.js**, que se ejecuta en el cliente. Este fichero se encarga de capturar la entrada del usuario en la caja de búsqueda y enviar una solicitud al servidor cuando el valor de búsqueda tiene al menos 3 caracteres. Los resultados de la búsqueda se muestran en la página HTML:
+
+```javascript
+console.log("Ejecutando Javascript de la búsqueda...");
+
+//-- Elementos HTML para mostrar información
+const display = document.getElementById("display");
+
+//-- Caja de búsqueda
+const search_box = document.getElementById("search-box");
+
+//-- Retrollamada del botón de Ver productos
+search_box.oninput = () => {
+    console.log(search_box.value.length);
+
+    //-- La petición se realiza solo si hay al menos 3 caracteres
+    if (search_box.value.length >= 3) {
+        //-- Procesar los resultados de la búsqueda
+        fetch('/buscar?param1=' + search_box.value)
+            .then(response => response.text())
+            .then(htmlResponse => {
+                // Insertar los resultados de la búsqueda en el elemento "display"
+                display.innerHTML = htmlResponse;
+            })
+            .catch(error => {
+                console.error('Error en la búsqueda:', error);
+                display.innerHTML = '<p>ERROR</p>';
+            });
+    } else {
+        display.innerHTML = "";
+    }
+};
+
+```
 
 ### Mejoras realizadas
 
@@ -390,6 +1098,15 @@ Cuando se introducen tres o más caracteres:
   * Se comprueba que el formato de correo electrónico sea válido, sino aparecerá un aviso.
   * Se comprueba que se completan todos los campos, sino aparecerá un aviso.
 * Se ha añadido un botón de **Log Out** en la barra de navegación, cuando se inicia sesión. Borra las cookies de user y de carrito del navegador.
+
+```javascript
+    //-- Si la URL es /logout, manejar el log out eliminando las cookies de user y carrito
+    } else if (url.pathname === '/logout') {
+        res.setHeader('Set-Cookie', ['user=; Max-Age=0; SameSite=None; Path=/', 'carrito=; Max-Age=0; charset=utf-8; SameSite=None; Path=/']);
+        res.writeHead(302, { 'Location': '/' });
+        res.end();
+```
+
 * Se ha añadido dentro del **carrito** las siguiente mejoras:
   * Si está vacío el carrito de la compra no te permite que finalices la compra.
   * Si hay un producto sin stock te indica el producto que no tiene stock y no te permite finalizar la compra.
@@ -406,6 +1123,59 @@ Cuando se introducen tres o más caracteres:
     * La dirección de envío
     * Un listado de los productos comprados
 * Se ha añadido funcionalidad al nombre de usuario, cuando se inicia sesión. Es un botón que te lleva a una página que se llama **Mi Perfil**. En ella aparecen los pedidos guardados en la base de datos que haya realizado el usuario.
+
+Así se ve el perfil del usuario **laura**:
+
+![](https://github.com/lpmachado2020/LTAW-Practicas/blob/9cf49a37997f5c7c6d7155c395acb9baf2360f20/P2/wiki/mi%20perfil.png)
+
+(Inventarme calles tampoco es lo mío 😆).
+
+* He añadido el recurso ```/productos```. La función ```mostrarProductos``` genera una lista de productos desde el archivo _tienda.json_. Separa los productos en disponibles y no disponibles, y construye una página HTML dinámica que muestra ambas listas.
+
+```javascript
+//-- Función para generar la lista de productos desde el archivo tienda.json
+function mostrarProductos(res) {
+    const disponibles = [];
+    const noDisponibles = [];
+
+    //-- Separa los productos si tiene o no stock
+    productos.forEach(producto => {
+        if (producto.stock > 0) {
+            disponibles.push(producto);
+        } else {
+            noDisponibles.push(producto);
+        }
+    });
+
+    const htmlProductos = `
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta http-equiv="X-UA-Compatible" content="IE=edge">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Productos disponibles</title>
+        </head>
+        <body>
+            <h1>Productos disponibles:</h1>
+            <ul>
+                ${disponibles.map(producto => `<li>${producto.nombre} - Stock: ${producto.stock}</li>`).join('')}
+            </ul>
+            <h1>Productos no disponibles:</h1>
+            <ul>
+                ${noDisponibles.map(producto => `<li>${producto.nombre} - Stock: ${producto.stock}</li>`).join('')}
+            </ul>
+        </body>
+        </html>
+    `;
+    res.writeHead(200, {'Content-Type': 'text/html'});
+    res.end(htmlProductos);
+}
+```
+
+He puesto el stock a cero de las _Croquetas de Espinacas con Piñones_.
+
+![](https://github.com/lpmachado2020/LTAW-Practicas/blob/9cf49a37997f5c7c6d7155c395acb9baf2360f20/P2/wiki/productos%20stock.png)
 
 ## Autora
 [Laura Machado](https://github.com/lpmachado2020/LTAW-Practicas)  
