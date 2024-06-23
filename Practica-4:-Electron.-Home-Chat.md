@@ -6,6 +6,7 @@
 * [Especificaciones](#Especificaciones)
 * [Manual de usuario](#Manual-de-usuario)
 * [Documentación técnica](#Documentación-técnica)
+  * [Mejoras realizadas](#Mejoras-realizadas)
 * [Autora](#Autora)
 * [Licencia](#Licencia)
 * [Enlaces](#Enlaces)
@@ -24,7 +25,43 @@ La URL a la que se conectan los clientes deberá **obtener la dirección IP** de
 
 En la **versión básica** de la aplicación no hace falta que esté **empaquetada**. Basta con que arranque al ejecutar ```npm start```
 
-### Mejoras
+### Manual de usuario 
+
+1. Se necesita tener **instalado _node.js_** y **_Visual Studio Code_**. Puedes descargar _node.js_ desde la [web](https://nodejs.org/) y desde [aquí](https://code.visualstudio.com/download) _VSCode_.
+Yo he utilizado la última versión estable de _node.js_: **20.11.0**. Para poder acceder a la versión puedes utilizar el siguiente comando desde un terminal a través de _VSCode_:
+```
+node -v
+```
+2. Para acceder a los ficheros que componen mi **chat** tienes que **descargar** la [carpeta P4](https://github.com/lpmachado2020/LTAW-Practicas/tree/f1946d5b076cd892cef2578e1b9aab621388f66d/P4) o **clonar** mi [repositorio](https://github.com/lpmachado2020/LTAW-Practicas).
+
+Una vez descargado todo:
+
+3. **Abre un terminal** desde la **carpeta P4**, se puede desde _VSCode_ situando el cursor sobre el archivo y clicando el botón derecho. Aparecerá la opción _Open in Integrated Terminal_.
+
+4. **Instala** los siguientes **módulos** (si no los tienes ya instalados globalmente):
+
+```
+npm i colors
+npm i electron
+npm i express
+npm i ip
+npm i socket.io
+```
+
+5. Para **activar el servidor** de la tienda ejecute el siguiente comando:
+```
+node server.js
+```
+6. Para acceder al **chat**, abre el navegador y escribe lo siguiente: https://localhost:9090/ o http://127.0.0.1:9090/
+Esto significa: "_Conéctate al puerto 9090 de tu propia máquina_".
+
+Con estos seis pasos deberías poder ver la página _Home_ de mi chat **talkio** 😁.
+
+![](https://github.com/lpmachado2020/LTAW-Practicas/blob/9d8c4650031f246ce849eaf1c2431c5c4453c899/P3/wiki/home.png)
+
+### Documentación técnica
+
+### Mejoras realizadas
 
 Puedes incluir las mejoras que consideres (¡Imaginación al poder!). No olvides indicarlas en la documentación. Algunas propuestas de mejoras:
 
