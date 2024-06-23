@@ -7,8 +7,8 @@
 * [Manual de usuario](#Manual-de-usuario)
 * [Documentación técnica](#Documentación-técnica)
   * [Módulos](#Módulos)
-  * [server.js](#server.js)
-  * [cliente.js](#cliente.js)
+  * [Server.js](#Server.js)
+  * [Cliente.js](#Sliente.js)
   * [Mejoras realizadas](#Mejoras-realizadas)
 * [Autora](#Autora)
 * [Licencia](#Licencia)
@@ -54,7 +54,7 @@ Una vez descargado todo:
 
 3. **Abre un terminal** desde la **carpeta P3**, se puede desde _VSCode_ situando el cursor sobre el archivo y clicando el botón derecho. Aparecerá la opción _Open in Integrated Terminal_.
 
-4. Instala los siguientes módulos (si no los tienes ya instalados globalmente):
+4. **Instala** los siguientes **módulos** (si no los tienes ya instalados globalmente):
 
 ```
 npm i colors
@@ -94,7 +94,7 @@ Exceptuando los siguientes mensajes que empiecen por el carácter **/**. El serv
 
 Si se introduce un comando diferente a los soportados, aparecerá un mensaje indicando que ese comando no lo reconoce.
 
-![](https://github.com/lpmachado2020/LTAW-Practicas/blob/9d8c4650031f246ce849eaf1c2431c5c4453c899/P3/wiki/comandos%20especiales.png)
+![](https://github.com/lpmachado2020/LTAW-Practicas/blob/9d8c4650031f246ce849eaf1c2431c5c4453c899/P3/wiki/escribiendo.png)
 
 ### Módulos
 
@@ -111,7 +111,7 @@ Dependencias incluidas en el fichero _**package.json**_:
 }
 ```
 
-### server.js
+### Server.js
 
 Configuración del servidor:
 
@@ -257,7 +257,7 @@ server.listen(PUERTO);
 console.log("Escuchando en puerto: " + PUERTO);
 ```
 
-### cliente.js
+### Cliente.js
 
 Obtenemos los elementos de la interfaz del fichero chat.html:
 
@@ -353,7 +353,7 @@ msg_entry.onchange = () => {
 * Añadido favicon
 * Creación de logo
 * Los clientes tienen nombre de usuario/nicknames
-* Funcionalidad de "El usuario x está escribiendo..."
+* Funcionalidad de "x está escribiendo..."
 
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/9d8c4650031f246ce849eaf1c2431c5c4453c899/P3/wiki/escribiendo.png)
 
