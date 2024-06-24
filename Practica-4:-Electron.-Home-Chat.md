@@ -224,7 +224,7 @@ electron.ipcRenderer.on('message', (event, message) => {
 
 ### Conclusión
 
-Aquí acaban mis prácticas de la asignatura LTAW. Todas ellas están hechas con mucho _mimo_ y espero que a quién las lea les sirva para su aprendizaje también. Ha sido un place aprender un poquito del funcionamiento del _back-end_. Gracias por llegar hasta aquí 😊.
+Aquí acaban mis prácticas de la asignatura LTAW. Todas ellas están hechas con mucho 'mimo' y espero que a quién las lea les sirva para su aprendizaje también. Ha sido un place aprender un poquito del funcionamiento del _back-end_. Gracias por llegar hasta aquí 😊.
 
 ## Autora
 [Laura Machado](https://github.com/lpmachado2020/LTAW-Practicas)
