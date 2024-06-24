@@ -70,6 +70,8 @@ start npm
 
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/8eb2357477b67016630843c5cd537105af3067e0/P4/wiki/chat.png)
 
+Y cuando quieras cerrar la aplicación presiona ```Ctrl + C``` desde el terminal donde lo has activado o cierra la ventana directamente.
+
 ### Documentación técnica
 
 Esta aplicación parte de la [práctica 3](https://github.com/lpmachado2020/LTAW-Practicas/wiki/Práctica-3:-Websockets.-Chat) cuyo objetivo es convertir el servidor de la práctica anterior en una **aplicación Electron nativa**. 
