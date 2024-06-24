@@ -101,7 +101,7 @@ Si se introduce un comando diferente a los soportados, aparecerá un mensaje ind
 Para el **intercambio de datos** entre los clientes y el servidor se utiliza la **biblioteca socket.io**. Además, la aplicación web se desarrolla utilizando el paquete **express** de Node.
 
 Dependencias incluidas en el fichero _**package.json**_:
-```
+```json
 {
   "dependencies": {
     "colors": "^1.4.0",
