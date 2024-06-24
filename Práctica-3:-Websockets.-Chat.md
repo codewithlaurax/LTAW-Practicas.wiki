@@ -73,6 +73,8 @@ Con estos seis pasos deberías poder ver la página _Home_ de mi chat **talkio**
 
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/9d8c4650031f246ce849eaf1c2431c5c4453c899/P3/wiki/home.png)
 
+Y cuando quieras apagar el servidor presiona ```Ctrl + C``` desde el terminal donde lo has activado.
+
 ## Documentación técnica
 
 La aplicación se llama **talkio**, es un programa servidor hecho en **node.js**. Cuando se accede a **talkio** la primera página que aparece es el _Home_, donde se tiene que introducir un **nombre de usuario**. Si se introduce un nombre de usuario en uso le aparecerá un aviso en la misma página.
