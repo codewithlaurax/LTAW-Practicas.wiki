@@ -9,6 +9,7 @@
   * [Server.js. Electron](#Electron)
   * [Index.js](#Index.js)
   * [Mejoras realizadas](#Mejoras-realizadas)
+  * [Conclusión](#Conclusión)
 * [Autora](#Autora)
 * [Licencia](#Licencia)
 * [Enlaces](#Enlaces)
@@ -65,7 +66,7 @@ start npm
 
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/399f16b8cb575d3c2846b55fd59f5bff374daf34/P4/wiki/gui.png)
 
-7. Copia la dirección IP y pégala en el navegador. ¡_Voilà_ el servidor se ha convertido en una ****aplicación Electron****!
+7. **Copia** la **dirección IP** y **pégala** en **el navegador**. ¡_Voilà_ el servidor se ha convertido en una ****aplicación Electron**** 😎!
 
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/8eb2357477b67016630843c5cd537105af3067e0/P4/wiki/chat.png)
 
@@ -92,7 +93,7 @@ const ip = require('ip');   //-- Cargar el módulo de ip
 const dirección_ip = `${ip.address()}:${PUERTO}`;
 ```
 
-* Mostrar los **mensajes** que **llegan al servidor**, del resto de usuarios
+* Muestra los **mensajes** que **llegan al servidor** del resto de usuarios
 * **Botón de pruebas** para **enviar un mensaje a todos los clientes conectados**
 
 Cada vez que se **conectan nuevos usuarios**, se **actualiza** el campo de **Usuarios Conectados**. Al pulsar el **botón de pruebas**, se envía un mensaje a los clientes y se muestra en la sección de mensajes para **verificar que se ha enviado correctamente**. En esta sección también se muestran los **mensajes intercambiados entre los usuarios**, junto con sus nombres de usuario.
@@ -220,6 +221,10 @@ electron.ipcRenderer.on('message', (event, message) => {
 ### Mejoras realizadas
 
 * Mostrar información del sistema: arquitectura, máquina y directorio
+
+### Conclusión
+
+Aquí acaban mis prácticas de la asignatura LTAW. Todas ellas están hechas con mucho _mimo_ y espero que a quién las lea les sirva para su aprendizaje también. Ha sido un place aprender un poquito del funcionamiento del _back-end_. Gracias por llegar hasta aquí 😊.
 
 ## Autora
 [Laura Machado](https://github.com/lpmachado2020/LTAW-Practicas)
