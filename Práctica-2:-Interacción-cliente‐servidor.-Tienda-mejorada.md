@@ -98,6 +98,8 @@ Con estos cinco pasos deberías poder ver lo siguiente:
 
 ¡Bienvenido a **Croqueteando**! 😋 (pero mejorada 😉)
 
+Y cuando quieras apagar el servidor presiona ```Ctrl + C``` desde el terminal donde lo has activado.
+
 ## Documentación técnica
 
 Esta **versión mejorada** de la tienda **Croqueteando**, parte de la versión de la [práctica 1](https://github.com/lpmachado2020/LTAW-Practicas/wiki/Pr%C3%A1ctica-1.-Node.js:-Tienda-B%C3%A1sica). 
