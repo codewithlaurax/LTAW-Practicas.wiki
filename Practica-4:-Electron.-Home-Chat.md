@@ -6,6 +6,8 @@
 * [Especificaciones](#Especificaciones)
 * [Manual de usuario](#Manual-de-usuario)
 * [Documentación técnica](#Documentación-técnica)
+  * [Server.js. Electron](#Electron)
+  * [Index.js](#Index.js)
   * [Mejoras realizadas](#Mejoras-realizadas)
 * [Autora](#Autora)
 * [Licencia](#Licencia)
@@ -61,9 +63,9 @@ start npm
 
 6. Se abrirá una ventana con la GUI, donde te aparecerá al **dirección IP** para acceder al chat:
 
-![](https://github.com/lpmachado2020/LTAW-Practicas/blob/5eb97ca2ed0f9e0c9adbc4ddb73cc9da8960ada3/P4/wiki/gui.png)
+![](https://github.com/lpmachado2020/LTAW-Practicas/blob/399f16b8cb575d3c2846b55fd59f5bff374daf34/P4/wiki/gui.png)
 
-7. Copia la dirección IP y pégala en el navegador. ¡Voilà el servidor se ha convertido en una ****aplicación Electron****!
+7. Copia la dirección IP y pégala en el navegador. ¡_Voilà_ el servidor se ha convertido en una ****aplicación Electron****!
 
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/8eb2357477b67016630843c5cd537105af3067e0/P4/wiki/chat.png)
 
@@ -73,18 +75,136 @@ Esta aplicación parte de la [práctica 3](https://github.com/lpmachado2020/LTAW
 
 Cuenta con una **interfaz gráfica** que muestre la siguiente información:
 
-* Versión de node
-* Versión de Electron
-* Versión de Chrome
-* Arquitectura
-* Plataforma
-* Directorio donde se encuentra el servidor
-* El número de usuarios conectador
-* URL a la que se deben conectar los clientes para chatear
-* Mostrar los mensajes que llegan al servidor, del resto de usuarios
-* Botón de pruebas para enviar un mensaje a todos los clientes conectados
+* Versión de **_node_**
+* Versión de **_Electron_**
+* Versión de **_Chrome_**
+* **Arquitectura**
+* **Plataforma**
+* **Directorio** donde se encuentra el servidor
+* El **número de usuarios conectados**
+* **URL** a la que se deben **conectar los clientes** para **chatear**.
 
-La URL a la que se conectan los clientes deberá **obtener la dirección IP** de la **máquina** en la que se está ejecutando (no valdría dejar la url "cableada" en una cadena).
+Se obtiene importando el módulo ``ìp```:
+```javascript
+const ip = require('ip');   //-- Cargar el módulo de ip
+
+//-- Dirección del chat
+const dirección_ip = `${ip.address()}:${PUERTO}`;
+``
+
+* Mostrar los **mensajes** que **llegan al servidor**, del resto de usuarios
+* **Botón de pruebas** para **enviar un mensaje a todos los clientes conectados**
+
+### Server.js. Electron
+
+```javascript
+//------------------- ELECTRÓN
+console.log("Arrancando electron...");
+
+//-- Variable para acceder a la ventana principal
+//-- Se pone aquí para que sea global al módulo principal
+let win = null;
+
+//-- Punto de entrada. En cuanto electron está listo,
+//-- ejecuta esta función
+electron.app.on('ready', () => {
+    console.log("Evento Ready!");
+
+    //-- Crear la ventana principal de nuestra aplicación
+    win = new electron.BrowserWindow({
+        width: 1200,   //-- Anchura 
+        height: 800,  //-- Altura
+
+        //-- Permitir que la ventana tenga ACCESO AL SISTEMA
+        webPreferences: {
+            nodeIntegration: true,
+            contextIsolation: false
+        }
+    });
+
+    //-- En la parte superior se nos ha creado el menu
+    //-- por defecto
+    //-- Si lo queremos quitar, hay que añadir esta línea
+    win.setMenuBarVisibility(false)
+
+    //-- Cargar interfaz gráfica en HTML
+    win.loadFile("public/index.html");
+
+    //-- Esperar a que la página se cargue y se muestre
+    //-- y luego enviar el mensaje al proceso de renderizado para que 
+    //-- lo saque por la interfaz gráfica
+    win.on('ready-to-show', () => {
+        // win.webContents.send('print', "MENSAJE ENVIADO DESDE PROCESO MAIN");
+        win.webContents.send('lista_usuarios', count);
+        win.webContents.send('ip', dirección_ip);
+    });
+});
+
+//-- Esperar a recibir los mensajes de botón apretado (Test) del proceso de 
+//-- renderizado. Al recibirlos se escribe una cadena en la consola
+electron.ipcMain.handle('test', (event, message) => {
+    console.log("-> Mensaje: " + message);
+    io.send(message);   //-- Mensaje desde el servidor a todos los clientes
+});
+```
+
+### Index.js
+
+```javascript
+const electron = require('electron');
+
+console.log("Hola desde el proceso de la web...");
+
+//-- Obtener elementos de la interfaz
+const btn_test = document.getElementById("btn_test");
+const display = document.getElementById("display");
+const version_node = document.getElementById("info1");
+const version_chrome = document.getElementById("info2");
+const version_electron = document.getElementById("info3");
+const info4 = document.getElementById("info4");
+const info5 = document.getElementById("info5");
+const info6 = document.getElementById("info6");
+const users = document.getElementById('lista_usuarios');
+const ip = document.getElementById('ip');
+
+//-- Acceder a la API de node para obtener la info
+//-- Sólo es posible si nos han dado permisos desde
+//-- el proceso princpal
+version_node.textContent = process.versions.node;
+version_chrome.textContent = process.versions.chrome;
+version_electron.textContent = process.versions.electron;
+
+info4.textContent = process.arch;
+info5.textContent = process.platform;
+info6.textContent = process.cwd();
+
+//-- Botón de prueba mensaje del servidor a los clientes
+btn_test.onclick = () => {
+    console.log("Botón prueba!");
+    //-- Enviar mensaje al proceso principal
+    electron.ipcRenderer.invoke('test', "Mensaje de prueba del servidor!!!");
+    display.innerHTML += "<p>Mensaje de prueba del servidor!!!</p>";
+}
+
+//-- Mensaje recibido del proceso Main --> Server.js
+//-- Recibimos el número de usuarios conectados
+electron.ipcRenderer.on('lista_usuarios', (event, message) => {
+    console.log("Recibido: " + message);
+    users.textContent = message;
+});
+
+//-- Mensaje recibido del proceso Main --> Server.js
+//-- Recibimos la dirección ip
+electron.ipcRenderer.on('ip', (event, message) => {
+    console.log("Recibido: " + message);
+    ip.textContent = message;
+});
+
+//-- Evento recibido del proceso principal con los mensajes de los clientes
+electron.ipcRenderer.on('message', (event, message) => {
+    display.innerHTML += '<p>' + message + '</p>';
+});
+```
 
 ### Mejoras realizadas
 
