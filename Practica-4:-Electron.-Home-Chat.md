@@ -84,13 +84,13 @@ Cuenta con una **interfaz gráfica** que muestre la siguiente información:
 * El **número de usuarios conectados**
 * **URL** a la que se deben **conectar los clientes** para **chatear**.
 
-Se obtiene importando el módulo ``ìp```:
+Se obtiene importando el módulo ```ip```:
 ```javascript
 const ip = require('ip');   //-- Cargar el módulo de ip
 
 //-- Dirección del chat
 const dirección_ip = `${ip.address()}:${PUERTO}`;
-``
+```
 
 * Mostrar los **mensajes** que **llegan al servidor**, del resto de usuarios
 * **Botón de pruebas** para **enviar un mensaje a todos los clientes conectados**
@@ -98,7 +98,7 @@ const dirección_ip = `${ip.address()}:${PUERTO}`;
 ### Server.js. Electron
 
 ```javascript
-//------------------- ELECTRÓN
+//------------------- ELECTRON
 console.log("Arrancando electron...");
 
 //-- Variable para acceder a la ventana principal
