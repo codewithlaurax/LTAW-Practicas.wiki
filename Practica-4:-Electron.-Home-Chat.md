@@ -71,7 +71,7 @@ start npm
 
 ### Documentación técnica
 
-Esta aplicación parte de la [práctica 3](https://github.com/lpmachado2020/LTAW-Practicas/wiki/Práctica-3:-Websockets.-Chat) donde se pedía convertir el servidor de la práctica anterior en una **aplicación Electron nativa**. 
+Esta aplicación parte de la [práctica 3](https://github.com/lpmachado2020/LTAW-Practicas/wiki/Práctica-3:-Websockets.-Chat) cuyo objetivo es convertir el servidor de la práctica anterior en una **aplicación Electron nativa**. 
 
 Cuenta con una **interfaz gráfica** que muestre la siguiente información:
 
@@ -95,7 +95,15 @@ const dirección_ip = `${ip.address()}:${PUERTO}`;
 * Mostrar los **mensajes** que **llegan al servidor**, del resto de usuarios
 * **Botón de pruebas** para **enviar un mensaje a todos los clientes conectados**
 
+Cada vez que se **conectan nuevos usuarios**, se **actualiza** el campo de **Usuarios Conectados**. Al pulsar el **botón de pruebas**, se envía un mensaje a los clientes y se muestra en la sección de mensajes para **verificar que se ha enviado correctamente**. En esta sección también se muestran los **mensajes intercambiados entre los usuarios**, junto con sus nombres de usuario.
+
+![](https://github.com/lpmachado2020/LTAW-Practicas/blob/399f16b8cb575d3c2846b55fd59f5bff374daf34/P4/wiki/interfaz-interacci%C3%B3n.png)
+
+![](https://github.com/lpmachado2020/LTAW-Practicas/blob/399f16b8cb575d3c2846b55fd59f5bff374daf34/P4/wiki/chat-interacci%C3%B3n.png)
+
 ### Server.js. Electron
+
+El **servidor** se configura para que **lance la aplicación** utilizando **Electron** de la siguiente forma:
 
 ```javascript
 //------------------- ELECTRON
@@ -148,7 +156,11 @@ electron.ipcMain.handle('test', (event, message) => {
 });
 ```
 
+Puedes acceder al código completo desde [aquí](https://github.com/lpmachado2020/LTAW-Practicas/blob/399f16b8cb575d3c2846b55fd59f5bff374daf34/P4/public/index.js).
+
 ### Index.js
+
+El fichero _index.js_ maneja el **proceso de renderizado** de la **aplicación Electron**:
 
 ```javascript
 const electron = require('electron');
@@ -193,7 +205,6 @@ electron.ipcRenderer.on('lista_usuarios', (event, message) => {
     users.textContent = message;
 });
 
-//-- Mensaje recibido del proceso Main --> Server.js
 //-- Recibimos la dirección ip
 electron.ipcRenderer.on('ip', (event, message) => {
     console.log("Recibido: " + message);
