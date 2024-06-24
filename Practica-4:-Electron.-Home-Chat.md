@@ -62,7 +62,7 @@ npm i socket.io
 start npm
 ```
 
-6. Se abrirá una ventana con la GUI, donde te aparecerá al **dirección IP** para acceder al chat:
+6. Se abrirá una ventana con la GUI, donde te aparecerá la **dirección IP** para acceder al chat:
 
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/399f16b8cb575d3c2846b55fd59f5bff374daf34/P4/wiki/gui.png)
 
@@ -70,7 +70,7 @@ start npm
 
 ![](https://github.com/lpmachado2020/LTAW-Practicas/blob/8eb2357477b67016630843c5cd537105af3067e0/P4/wiki/chat.png)
 
-Y cuando quieras cerrar la aplicación presiona ```Ctrl + C``` desde el terminal donde lo has activado o cierra la ventana directamente.
+Y cuando quieras cerrar la aplicación presiona ```Ctrl + C``` desde el terminal donde lo has lanzado o cierra la ventana directamente.
 
 ### Documentación técnica
 
