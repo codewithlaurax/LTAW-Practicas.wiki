@@ -62,7 +62,7 @@ npm i express
 npm i socket.io
 ```
 
-5. Para **activar el servidor** de la tienda ejecute el siguiente comando:
+5. Para **activar el servidor** del chat ejecute el siguiente comando:
 ```
 node server.js
 ```
