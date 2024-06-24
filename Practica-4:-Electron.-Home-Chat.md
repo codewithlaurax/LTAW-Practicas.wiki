@@ -25,6 +25,12 @@ La URL a la que se conectan los clientes deberá **obtener la dirección IP** de
 
 En la **versión básica** de la aplicación no hace falta que esté **empaquetada**. Basta con que arranque al ejecutar ```npm start```
 
+Puedes incluir las mejoras que consideres (¡Imaginación al poder!). No olvides indicarlas en la documentación. Algunas propuestas de mejoras:
+
+* Empaquetado de la app, para el sistema operativo que uses
+* Mostrar la URL de conexión mediante un código QR en la interfaz gráfica. De esta manera la gente lo puede abrir fácilmente desde sus móviles sin escribir nada
+* Mostrar más información del sistema: arquitectura, máquina, directorios...
+
 ### Manual de usuario 
 
 1. Se necesita tener **instalado _node.js_** y **_Visual Studio Code_**. Puedes descargar _node.js_ desde la [web](https://nodejs.org/) y desde [aquí](https://code.visualstudio.com/download) _VSCode_.
@@ -48,30 +54,41 @@ npm i ip
 npm i socket.io
 ```
 
-5. Para **activar el servidor** de la tienda ejecute el siguiente comando:
+5. Para **lanzar** la aplicación ejecute el siguiente comando:
 ```
-node server.js
+start npm
 ```
-6. Para acceder al **chat**, abre el navegador y escribe lo siguiente: https://localhost:9090/ o http://127.0.0.1:9090/
-Esto significa: "_Conéctate al puerto 9090 de tu propia máquina_".
 
-Con estos seis pasos deberías poder ver la página _Home_ de mi chat **talkio** 😁.
+6. Se abrirá una ventana con la GUI, donde te aparecerá al **dirección IP** para acceder al chat:
 
-![](https://github.com/lpmachado2020/LTAW-Practicas/blob/9d8c4650031f246ce849eaf1c2431c5c4453c899/P3/wiki/home.png)
+![](https://github.com/lpmachado2020/LTAW-Practicas/blob/5eb97ca2ed0f9e0c9adbc4ddb73cc9da8960ada3/P4/wiki/gui.png)
+
+7. Copia la dirección IP y pégala en el navegador. ¡Voilà el servidor se ha convertido en una ****aplicación Electron****!
+
+![](https://github.com/lpmachado2020/LTAW-Practicas/blob/8eb2357477b67016630843c5cd537105af3067e0/P4/wiki/chat.png)
 
 ### Documentación técnica
 
+Esta aplicación parte de la [práctica 3](https://github.com/lpmachado2020/LTAW-Practicas/wiki/Práctica-3:-Websockets.-Chat) donde se pedía convertir el servidor de la práctica anterior en una **aplicación Electron nativa**. 
+
+Cuenta con una **interfaz gráfica** que muestre la siguiente información:
+
+* Versión de node
+* Versión de Electron
+* Versión de Chrome
+* Arquitectura
+* Plataforma
+* Directorio donde se encuentra el servidor
+* El número de usuarios conectador
+* URL a la que se deben conectar los clientes para chatear
+* Mostrar los mensajes que llegan al servidor, del resto de usuarios
+* Botón de pruebas para enviar un mensaje a todos los clientes conectados
+
+La URL a la que se conectan los clientes deberá **obtener la dirección IP** de la **máquina** en la que se está ejecutando (no valdría dejar la url "cableada" en una cadena).
+
 ### Mejoras realizadas
 
-Puedes incluir las mejoras que consideres (¡Imaginación al poder!). No olvides indicarlas en la documentación. Algunas propuestas de mejoras:
-
-* Empaquetado de la app, para el sistema operativo que uses
-* Mostrar la URL de conexión mediante un código QR en la interfaz gráfica. De esta manera la gente lo puede abrir fácilmente desde sus móviles sin escribir nada
-* Mostrar más información del sistema: arquitectura, máquina, directorios...
-
-## Manual de usuario
-
-## Documentación técnica
+* Mostrar información del sistema: arquitectura, máquina y directorio
 
 ## Autora
 [Laura Machado](https://github.com/lpmachado2020/LTAW-Practicas)
