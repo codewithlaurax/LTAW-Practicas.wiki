@@ -1192,17 +1192,3 @@ He puesto el stock a cero de las _Croquetas de Espinacas con Piñones_.
 * [Ingeniería en Sistemas Audiovisuales y Multimedia - URJC](https://www.urjc.es/universidad/calidad/637-ingenieria-en-sistemas-audiovisuales-y-multimedia)  
 * [Laboratorios Docentes de la EIF](https://labs.eif.urjc.es)  
 * [Universidad Rey Juan Carlos de Madrid](https://www.urjc.es)
-
-## Autora
-[Laura Machado](https://github.com/lpmachado2020/LTAW-Practicas)  
-
-![URJC](https://github.com/lpmachado2020/LTAW-Practicas/blob/c477ca8215626ae9201a5d4e7cc5fbe3272b8663/P2/wiki/images.png)
-
-## Licencia
-![](https://github.com/lpmachado2020/LTAW-Practicas/blob/23e1543ac878e046ff0c4da05a1025e036136b7d/P2/wiki/CC_BY-SA_icon.png)
-
-## Enlaces
-* [JSON - Wikipedia](https://es.wikipedia.org/wiki/JSON)
-* [Ingeniería en Sistemas Audiovisuales y Multimedia - URJC](https://www.urjc.es/universidad/calidad/637-ingenieria-en-sistemas-audiovisuales-y-multimedia)  
-* [Laboratorios Docentes de la EIF](https://labs.eif.urjc.es)  
-* [Universidad Rey Juan Carlos de Madrid](https://www.urjc.es)
